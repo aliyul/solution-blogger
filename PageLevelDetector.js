@@ -161,6 +161,25 @@ PATCH: SEO DIMENSION (Compound-aware + Location-parallel)
 // 🆕 LEVEL_OVERRIDES — SINKRONISASI FINAL DENGAN URL MAPPING
 // ═══════════════════════════════════════════════════════════════
 var LEVEL_OVERRIDES = {
+ // ═══════════════════════════════════════════════════════
+  // CLUSTER: PRODUK PELABUHAN & DERMAGA
+  // ═══════════════════════════════════════════════════════
+
+  // ─── MONEY MASTER (Level 4) ───
+  "produk-pelabuhan": "money-master",
+
+  // ─── MONEY PAGES (Level 5) ───
+  "sheet-pile-dermaga": "money-page",
+  "ponton-dermaga": "money-page",
+  "dermaga-apung-modular": "money-page", // ✅ DIUPGRADE dari sub-variant (ini adalah produk utama)
+
+  // ─── VARIANTS (Level 7) ───
+  // ✅ DIUPGRADE dari sub-variant agar tidak terlalu dalam (deep nesting)
+  "crane-dermaga": "variant",
+  "sistem-proteksi-dermaga": "variant",
+  "alat-bongkar-muat-pelabuhan": "variant",
+  "kerangka-baja-dermaga": "variant",
+         
   // ═══════════════════════════════════════════════════════
   // CLUSTER: PRODUK DINDING MODULAR & ROSTER BETON
   // ═══════════════════════════════════════════════════════
