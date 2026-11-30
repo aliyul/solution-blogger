@@ -161,6 +161,26 @@ PATCH: SEO DIMENSION (Compound-aware + Location-parallel)
 // 🆕 LEVEL_OVERRIDES — SINKRONISASI FINAL DENGAN URL MAPPING
 // ═══════════════════════════════════════════════════════════════
 var LEVEL_OVERRIDES = {
+  // ═══════════════════════════════════════════════════════
+  // CLUSTER: JEMBATAN GIRDER
+  // ═══════════════════════════════════════════════════════
+
+  // ─── MONEY MASTER (Level 4) ───
+  "jual-jembatan-girder": "money-master",
+
+  // ─── MONEY PAGE (Level 5) ───
+  "harga-jembatan-girder-per-unit": "money-page",
+
+  // ─── SUB-PILLAR (Level 3) ───
+  "perbandingan-produk-jembatan": "sub-pillar-tipe-1",
+
+  // ─── VARIANT (Level 7) ───
+  // ✅ DIKOREKSI: Upgrade dari sub-variant agar sejajar dengan kategori utama lainnya
+  "harga-jembatan-box-girder": "variant",
+  "harga-jembatan-beton-prategang": "variant",
+  "harga-jembatan-girder-baja": "variant",
+  "harga-jembatan-girder-beton": "variant",
+       
  // ═══════════════════════════════════════════════════════
   // CLUSTER: PRODUK PELABUHAN & DERMAGA
   // ═══════════════════════════════════════════════════════
