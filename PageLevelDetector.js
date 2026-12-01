@@ -171,30 +171,26 @@ var LEVEL_OVERRIDES = {
   // ─── MONEY MASTERS (Level 4) ───
   "tiang-pancang": "money-master",
   "mini-pile": "money-master",
+  "bore-pile": "money-master",
+  "strauss-pile": "money-master",
+  "cakar-ayam": "money-master",
+  "pondasi-tapak": "money-master",
+  "pondasi-sumuran": "money-master",
 
-  // ─── MONEY PAGES (Level 5) ───
-  "pondasi-sumuran": "money-page",
+    // ─── MONEY PAGES (Level 5) - Di bawah Tiang Pancang ───
   "tiang-pancang-beton": "money-page",
   "harga-tiang-pancang-beton": "money-page",
   "tiang-pancang-beton-precast": "money-page",
 
-  // ─── VARIANTS (Level 7) ───
-  // Tipe & Metode
-  "bore-pile": "variant",
-  "strauss-pile": "variant",
-  "cakar-ayam": "variant",
-  "pondasi-tapak": "variant",
-  
-  // Spesifikasi & Aplikasi (✅ DIKOREKSI dari sub-variant)
+  // ─── VARIANTS (Level 7) - Spesifikasi, Aplikasi, & Satuan ───
+  // ✅ DIKOREKSI dari sub-variant / money-child
+  "jual-tiang-pancang-beton": "variant",
   "tiang-pancang-beton-cor": "variant",
   "pabrik-tiang-pancang-beton": "variant",
   "tiang-pancang-beton-ready-mix": "variant",
   "tiang-pancang-beton-diameter-30-cm": "variant",
   "tiang-pancang-beton-pondasi-rumah": "variant",
-  
-  // Intent Komersial & Satuan (✅ DIKOREKSI dari money-child/sub-variant)
-  "jual-tiang-pancang-beton": "variant",
-  "harga-tiang-pancang-beton-per-batang": "variant",
+  "harga-tiang-pancang-beton-per-batang": "variant",  // ✅ Bukan money-child, ini variant harga
        
     // ═══════════════════════════════════════════════════════
   // CLUSTER: ALAT BERAT & ALAT KONSTRUKSI RINGAN
