@@ -161,6 +161,17 @@ PATCH: SEO DIMENSION (Compound-aware + Location-parallel)
 // 🆕 LEVEL_OVERRIDES — SINKRONISASI FINAL DENGAN URL MAPPING
 // ═══════════════════════════════════════════════════════════════
 var LEVEL_OVERRIDES = {
+   // ═══════════════════════════════════════════════════════
+  // CLUSTER: PRODUK JALAN & LANTAI
+  // ═══════════════════════════════════════════════════════
+
+  // ─── SUB-PILLAR TIPE 1 (Level 3)SUDAH BENAR ───
+ // "perbandingan-produk-jalan-lantai": "sub-pillar-tipe-1",
+
+  // ─── MONEY MASTERS (Level 4) ───
+  "paving-block": "money-master",
+  "grass-block": "money-master",
+  "plat-beton": "money-master",  // ✅ DIUPGRADE dari variant
     // ═══════════════════════════════════════════════════════
   // CLUSTER: BETON PRECAST
   // ═══════════════════════════════════════════════════════
