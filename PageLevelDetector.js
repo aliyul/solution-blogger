@@ -161,6 +161,42 @@ PATCH: SEO DIMENSION (Compound-aware + Location-parallel)
 // 🆕 LEVEL_OVERRIDES — SINKRONISASI FINAL DENGAN URL MAPPING
 // ═══════════════════════════════════════════════════════════════
 var LEVEL_OVERRIDES = {
+  // ═══════════════════════════════════════════════════════
+  // CLUSTER: MATERIAL STRUKTUR BANGUNAN
+  // ═══════════════════════════════════════════════════════
+
+  // ─── SUB-PILLAR (Level 3) ───
+  "perbandingan-material-struktur-bangunan": "sub-pillar-tipe-1",
+
+  // ─── MONEY MASTERS (Level 4) - Kategori Material Utama ───
+  "bekisting": "money-master",
+  "aluminium": "money-master",
+  "ready-mix": "money-master",
+  "wiremesh": "money-master",
+  "bondex": "money-master",
+  "scaffolding": "money-master",
+  "besi": "money-master",
+  "besi-bangunan": "money-master",
+  "baja": "money-master",
+  "semen-portland": "money-master",
+  "baja-konvensional": "money-master",
+  "baja-ringan": "money-master",
+  "baja-tulangan": "money-master",
+  "semen-instan": "money-master",
+  "semen-putih": "money-master",
+  "mortar-struktural": "money-master",
+
+  // ─── MONEY PAGES (Level 5) - Pricing Hubs ───
+  "harga-ready-mix": "money-page",
+  "harga-baja-ringan": "money-page", // ✅ DIKOREKSI dari variant
+
+  // ─── VARIANTS (Level 7) - Tipe Spesifik & Modifier ───
+  "ready-mix-murah": "variant",
+  "harga-ready-mix-murah": "variant",
+  "bekisting-baja": "variant",
+  "bekisting-kayu": "variant",
+  "baja-ringan-struktur": "variant", // ✅ DIKOREKSI dari sub-variant
+         
    // ═══════════════════════════════════════════════════════
   // CLUSTER: PRODUK JALAN & LANTAI
   // ═══════════════════════════════════════════════════════
