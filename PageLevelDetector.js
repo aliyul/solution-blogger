@@ -161,6 +161,41 @@ PATCH: SEO DIMENSION (Compound-aware + Location-parallel)
 // 🆕 LEVEL_OVERRIDES — SINKRONISASI FINAL DENGAN URL MAPPING
 // ═══════════════════════════════════════════════════════════════
 var LEVEL_OVERRIDES = {
+  // ═══════════════════════════════════════════════════════
+  // CLUSTER: TIANG PANCANG & PONDASI
+  // ═══════════════════════════════════════════════════════
+
+  // ─── SUB-PILLAR (Level 3) ───
+ // "perbandingan-produk-pondasi": "sub-pillar-tipe-1",
+
+  // ─── MONEY MASTERS (Level 4) ───
+  "tiang-pancang": "money-master",
+  "mini-pile": "money-master",
+
+  // ─── MONEY PAGES (Level 5) ───
+  "pondasi-sumuran": "money-page",
+  "tiang-pancang-beton": "money-page",
+  "harga-tiang-pancang-beton": "money-page",
+  "tiang-pancang-beton-precast": "money-page",
+
+  // ─── VARIANTS (Level 7) ───
+  // Tipe & Metode
+  "bore-pile": "variant",
+  "strauss-pile": "variant",
+  "cakar-ayam": "variant",
+  "pondasi-tapak": "variant",
+  
+  // Spesifikasi & Aplikasi (✅ DIKOREKSI dari sub-variant)
+  "tiang-pancang-beton-cor": "variant",
+  "pabrik-tiang-pancang-beton": "variant",
+  "tiang-pancang-beton-ready-mix": "variant",
+  "tiang-pancang-beton-diameter-30-cm": "variant",
+  "tiang-pancang-beton-pondasi-rumah": "variant",
+  
+  // Intent Komersial & Satuan (✅ DIKOREKSI dari money-child/sub-variant)
+  "jual-tiang-pancang-beton": "variant",
+  "harga-tiang-pancang-beton-per-batang": "variant",
+       
     // ═══════════════════════════════════════════════════════
   // CLUSTER: ALAT BERAT & ALAT KONSTRUKSI RINGAN
   // ═══════════════════════════════════════════════════════
