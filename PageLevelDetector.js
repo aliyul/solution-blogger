@@ -161,6 +161,39 @@ PATCH: SEO DIMENSION (Compound-aware + Location-parallel)
 // 🆕 LEVEL_OVERRIDES — SINKRONISASI FINAL DENGAN URL MAPPING
 // ═══════════════════════════════════════════════════════════════
 var LEVEL_OVERRIDES = {
+    // ═══════════════════════════════════════════════════════
+  // CLUSTER: BETON PRECAST
+  // ═══════════════════════════════════════════════════════
+
+  // ─── MONEY MASTER (Level 4) ───
+  "beton-precast": "money-master",
+
+  // ─── MONEY PAGE (Level 5) ───
+  "harga-beton-precast": "money-page", // ✅ DIKOREKSI dari money-master
+
+  // ─── VARIANTS (Level 7) ───
+  // Harga Spesifik & Intent Komersial
+  "harga-beton-precast-jembatan": "variant",
+  "harga-beton-precast-lantai": "variant",
+  "harga-beton-precast-dinding": "variant",
+  "jual-beton-precast": "variant",
+  
+  // Merek & Tipe Spesifik
+  "wika-beton-precast": "variant",
+  "beton-precast-indonesia": "variant",
+  "beton-precast-hcs": "variant",
+  "beton-precast-ruspin": "variant",
+  "merak-jaya-beton-precast": "variant",
+  
+  // Spesifikasi & Standar
+  "standar-pabrik-precast": "variant",
+  
+  // Aplikasi Spesifik
+  "beton-precast-untuk-jalan": "variant",
+  "beton-precast-untuk-lantai": "variant",
+  "beton-precast-untuk-rumah": "variant",
+  "beton-precast-untuk-saluran-irigasi": "variant", // ✅ DIUPGRADE dari sub-variant
+  "scg-pipe-and-precast": "variant",                 // ✅ DIUPGRADE dari sub-variant
   // ═══════════════════════════════════════════════════════
   // CLUSTER: TIANG PANCANG & PONDASI
   // ═══════════════════════════════════════════════════════
