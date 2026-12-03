@@ -165,7 +165,7 @@ var LEVEL_OVERRIDES = {
   // CLUSTER: MATERIAL STRUKTUR BANGUNAN (FINAL LENGKAP)
   // ═══════════════════════════════════════════════════════
 
-  // ─── SUB-PILLAR (Level 2 & 3) ───
+  // ─── SUB-PILLAR (Level 2 & 3) REVISI HARUS NYA VARIANT ───
   "daftar-harga-besi-beton": "variant",
   "perbedaan-aluminium-dan-baja-ringan": "variant",
   "perbedaan-wiremesh-dan-besi-beton": "variant",
@@ -175,6 +175,7 @@ var LEVEL_OVERRIDES = {
   // ─── MONEY MASTERS (Level 4) ───
   "baja-ringan": "money-master",
   "besi-beton": "money-master",
+  "besi-bangunan": "money-master",
   "wiremesh": "money-master",
   "bondex": "money-master",
   "bekisting": "money-master",
@@ -184,17 +185,157 @@ var LEVEL_OVERRIDES = {
   "semen-instan": "money-master",
   "semen-putih": "money-master",
   "mortar-struktural": "money-master",
+  // ═══════════════════════════════════════════════════════
+  // CLUSTER: READY MIX, COR BETON & BRAND
+  // ═══════════════════════════════════════════════════════
+
+  // ─── MONEY MASTERS (Level 4) - Kategori Utama ───
   "ready-mix": "money-master",
-  "beton-ready-mix": "money-master",
   "cor-beton": "money-master",
-  "jayamix": "money-master",
   "batching-plant": "money-master",
-  "scg": "money-master",
-  "adhimix": "money-master",
-  "pionir-beton": "money-master",
-  "fresh-beton": "money-master",
-  "karya-beton": "money-master",
-  "farika-beton": "money-master",
+
+  // ─── MONEY PAGES (Level 5) - Pricing Hub & Brand ───
+  "harga-ready-mix": "money-page",       // ✅ PRICING HUB UTAMA
+  "harga-beton-cor": "money-page",       // ✅ PRICING HUB UTAMA
+  "harga-beton-ready-mix": "money-page", // ✅ PRICING HUB UTAMA
+  "harga-cor-beton": "money-page",       // ✅ PRICING HUB UTAMA
+  
+  // Brand Hubs
+  "jayamix": "money-page",
+  "adhimix": "money-page",
+  "scg-readymix": "money-page",
+  "holcim-ready-mix": "money-page",
+  "pionir-beton": "money-page",
+  "fresh-beton": "money-page",
+  "karya-beton": "money-page",
+  "farika-beton": "money-page",
+
+  // ─── VARIANTS (Level 7) - Mutu, Analisa, Cara ───
+  "harga-ready-mix-k-200": "variant",
+  "harga-ready-mix-k-225": "variant",
+  "harga-ready-mix-k-250": "variant",
+  "harga-ready-mix-k-275": "variant",
+  "harga-ready-mix-k-300": "variant",
+  "harga-ready-mix-k-350": "variant",
+  "harga-ready-mix-per-kubik": "variant",
+  "harga-readymix-concrete": "variant",
+  
+  // Analisa Mutu
+  "analisa-beton-ready-mix-k100": "variant",
+  "analisa-beton-ready-mix-k125": "variant",
+  "analisa-beton-ready-mix-k175": "variant",
+  "analisa-beton-ready-mix-k225": "variant",
+  "analisa-beton-ready-mix-k250": "variant",
+  "analisa-beton-ready-mix-k300": "variant",
+  "analisa-beton-ready-mix-k350": "variant",
+  "analisa-beton-ready-mix-k375": "variant",
+  "analisa-beton-ready-mix-k400": "variant",
+  "analisa-beton-ready-mix-k450": "variant",
+  
+  // Panduan & Cara
+  "cara-pesan-jayamix": "variant",
+  "cara-order-ready-mix": "variant",
+  "cara-ngecor": "variant",
+  "cara-menghitung-kubikasi-beton": "variant",
+  "1-truk-molen-berapa-m3": "variant",
+  "1-mobil-jayamix-berapa-kubik": "variant",
+  "ukuran-jayamix": "variant",
+  "macam-macam-mutu-beton": "variant",
+  
+  // Aplikasi Cor
+  "cor-slipform": "variant",
+  "cor-beton-rumah": "variant",
+  "cor-beton-bangunan": "variant",
+  "cor-beton-murah": "variant",
+  "ready-mix-asphalt": "variant",
+  
+  // Harga Spesifik Brand (Variant di bawah brand MP)
+  "harga-jayamix-beton": "variant",
+  "harga-jayamix-murah": "variant",
+  "harga-jayamix-per-m3": "variant",
+  "harga-jayamix-per-kubik": "variant",
+  "harga-jayamix-paling-murah": "variant",
+  "harga-jayamix-k300": "variant",
+  "harga-1-molen-jayamix": "variant",
+  "harga-jayamix-ready-mix-minimix": "variant",
+  "daftar-harga-cor-beton-jayamix": "variant",
+  "harga-cor-beton-jayamix": "variant",
+  "harga-cor-beton-jayamix-per-kubik": "variant",
+  
+  // Brand Umum (Variant)
+  "jayamix-beton": "variant",
+  "ready-mix-merah-putih": "variant",
+  "ready-mix-tiga-roda": "variant",
+  "scg-jayamix": "variant",
+  "scg-beton": "variant",
+  "scg-readymix-indonesia": "variant",
+  "pt-scg-readymix-indonesia": "variant",
+  "holcim-ready-mix": "variant",
+  "adhimix-ready-mix": "variant",
+  "adhimix-rmc": "variant",
+  "adhimix-retail": "variant",
+  "adhimix-group": "variant",
+  "adhimix-beton": "variant",
+  "beton-cor-merah-putih": "variant",
+  
+  // Harga Cor Spesifik (Variant)
+  "harga-cor-beton-per-truk-molen": "variant",
+  "harga-cor-beton-per-molen": "variant",
+  "harga-cor-beton-minimix": "variant",
+  "harga-cor-beton-bertulang": "variant",
+  "harga-cor-beton-bertulang-per-m3": "variant",
+  "harga-cor-beton-per-kubik": "variant",
+  "daftar-harga-cor-beton": "variant",
+  "harga-cor-beton-ready-mix": "variant",
+  "harga-cor-beton-k-175": "variant",
+  "harga-cor-beton-k-200": "variant",
+  "harga-cor-beton-k-225": "variant",
+  "harga-cor-beton-k-250": "variant",
+  "harga-cor-beton-k-275": "variant",
+  "harga-cor-beton-k-300-per-m3": "variant",
+  "harga-cor-beton-k350": "variant",
+  "harga-cor-beton-k225-per-m3": "variant",
+  "harga-beton-cor-k300-holcim": "variant",
+  "harga-cor-beton-holcim-per-m3": "variant",
+  "harga-cor-beton-jalan-per-m3": "variant",
+  "harga-cor-beton-dinding": "variant",
+  "harga-cor-beton-untuk-rumah": "variant",
+  "harga-cor-beton-rumah-tinggal-per-m3": "variant",
+  
+  // Harga Brand Spesifik
+  "harga-beton-ready-mix-pionir": "variant",
+  "harga-beton-ready-mix-holcim": "variant",
+  "harga-beton-ready-mix-jayamix": "variant",
+  "harga-beton-ready-mix-adhimix": "variant",
+  "harga-beton-ready-mix-merah-putih": "variant",
+  "harga-beton-ready-mix-per-m3": "variant",
+  "harga-beton-ready-mix-termurah": "variant",
+  "harga-beton-ready-mix-terbaru": "variant",
+  "harga-beton-ready-mix-b0": "variant",
+  "harga-ready-mix-holcim": "variant",
+  "harga-ready-mix-jayamix": "variant",
+  "harga-ready-mix-tiga-roda": "variant",
+  "harga-beton-adhimix": "variant",
+  "harga-adhimix-jayamix": "variant",
+  "harga-cor-beton-adhimix": "variant",
+  
+  // Intent Komersial Umum (Variant)
+  "jual-beton-ready-mix": "variant",
+  "cari-harga-beton-ready-mix": "variant",
+
+  // ─── MONEY CHILD (Level 6) - Lokasi ───
+  "ready-mix-terdekat": "money-child",
+  "beton-ready-mix-terdekat": "money-child",
+  "jayamix-terdekat": "money-child",
+  "adhimix-terdekat": "money-child",
+  "pionir-beton-terdekat": "money-child",
+  "fresh-beton-terdekat": "money-child",
+  "karya-beton-terdekat": "money-child",
+  "farika-beton-terdekat": "money-child",
+  "cor-beton-terdekat": "money-child",
+  "batching-plant-terdekat": "money-child",
+   "ready-mix-murah": "variant",
+  "harga-ready-mix-murah": "variant",
 
   // ─── MONEY PAGES (Level 5) ───
   "harga-baja-ringan": "money-page",
@@ -205,11 +346,9 @@ var LEVEL_OVERRIDES = {
   "harga-wiremesh": "money-page",
   "harga-bondex": "money-page",
   "harga-scaffolding": "money-page",
-  "harga-ready-mix": "money-page",
-
+       
   // ─── VARIANTS (Level 7) - Dikoreksi dari MM/MP/Sub-Variant ───
-  "ready-mix-murah": "variant",
-  "harga-ready-mix-murah": "variant",
+
   "baja-ringan-struktur": "variant",
   "baja-ringan-reng": "variant",
   "baja-ringan-kaso": "variant",
@@ -345,13 +484,16 @@ var LEVEL_OVERRIDES = {
   "harga-bondex-per-meter": "variant",
   "harga-bondex-per-lembar": "variant",
   "perekat-beton-epoxy": "variant",
+
+  // ─── EDUKASI LUAS (Sub-Pillar 2) UBAH JADI VARIANT SAJA ───
+
           
   // ═══════════════════════════════════════════════════════
   // CLUSTER: MATERIAL STRUKTUR BANGUNAN
   // ═══════════════════════════════════════════════════════
 
   // ─── SUB-PILLAR (Level 3) ───
-  "perbandingan-material-struktur-bangunan": "sub-pillar-tipe-1",
+//  "perbandingan-material-struktur-bangunan": "sub-pillar-tipe-1",
 
   // ─── MONEY MASTERS (Level 4) - Kategori Material Utama ───
   "bekisting": "money-master",
@@ -376,8 +518,7 @@ var LEVEL_OVERRIDES = {
   "harga-baja-ringan": "money-page", // ✅ DIKOREKSI dari variant
 
   // ─── VARIANTS (Level 7) - Tipe Spesifik & Modifier ───
-  "ready-mix-murah": "variant",
-  "harga-ready-mix-murah": "variant",
+
   "bekisting-baja": "variant",
   "bekisting-kayu": "variant",
   "baja-ringan-struktur": "variant", // ✅ DIKOREKSI dari sub-variant
