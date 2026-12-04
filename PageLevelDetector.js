@@ -162,6 +162,16 @@ PATCH: SEO DIMENSION (Compound-aware + Location-parallel)
 // ═══════════════════════════════════════════════════════════════
 var LEVEL_OVERRIDES = {
   // ═══════════════════════════════════════════════════════
+  // CLUSTER: PRODUK INTERIOR (PILLAR)
+  // ═══════════════════════════════════════════════════════
+  "produk-interior": "pillar",  // ✅ PAKSA SEBAGAI PILLAR
+  
+  // Contoh anak-anaknya (untuk referensi):
+  "produk-interior-minimalis": "money-master",
+  "produk-interior-jakarta": "money-child",
+  "produk-interior-kantor": "money-page",
+       
+  // ═══════════════════════════════════════════════════════
   // CLUSTER: MATERIAL STRUKTUR BANGUNAN (FINAL LENGKAP)
   // ═══════════════════════════════════════════════════════
 
