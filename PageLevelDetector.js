@@ -202,9 +202,9 @@ var LEVEL_OVERRIDES = {
   // ─── MONEY MASTERS (Level 4) - Kategori Utama ───
   "ready-mix": "money-master",
   "cor-beton": "money-master",
-  "batching-plant": "money-master",
 
   // ─── MONEY PAGES (Level 5) - Pricing Hub & Brand ───
+   "batching-plant": "money-page",
   "harga-ready-mix": "money-page",       // ✅ PRICING HUB UTAMA
   "harga-beton-cor": "money-page",       // ✅ PRICING HUB UTAMA
   "harga-beton-ready-mix": "money-page", // ✅ PRICING HUB UTAMA
