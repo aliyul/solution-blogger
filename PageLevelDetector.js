@@ -2251,7 +2251,9 @@ var MATERIAL_WORDS = ['material','bahan','semen','mortar','pasir','batu','batu s
       "kaca tempered","kaca film","kaca patri","kaca laminated",
       // === Beton ===
       "beton ready mix","beton cor","beton instan",
-      "batching plant",
+       // 🆕 TAMBAHAN: Brand Beton & Fasilitas Jual (WAJIB untuk PATCH 5 Location Override)
+  "jayamix", "adhimix", "holcim", "scg", "pionir", "dynamix", "farika",
+  "karya beton", "merah putih", "tiga roda", "batching plant",
       // === Wiremesh ===
       "wiremesh",
       // === Paku/sekrup/baut/kawat ===
