@@ -5326,11 +5326,22 @@ if (/^(cara|panduan|tips|tutorial|langkah|apa itu|pengertian|definisi|perbedaan|
   // ═══════════════════════════════════════════════════════════
 function detectMoneyLevelInternal(text, entityType, _skipHargaFollow) {
     var lowerText = text.toLowerCase();
-    // 🆕 LEVEL_OVERRIDES CHECK
-  var _slugKey = lowerText.replace(/\s+/g, "-");
-  if (LEVEL_OVERRIDES[_slugKey] !== undefined) {
-    return LEVEL_OVERRIDES[_slugKey];
-  }
+    // 🛠️ FIX GAS/GOOGLE SHEET: Bersihkan tanda baca sebelum cek LEVEL_OVERRIDES
+    // Mencegah mismatch jika input dari Sheet mengandung "?", ".", "!", dll.
+    var _cleanSlugKey = lowerText
+        .replace(/[^a-z0-9\s]/gi, " ") // Hapus semua tanda baca
+        .replace(/\s+/g, "-")          // Ubah spasi jadi strip
+        .replace(/^-|-$/g, "");        // Hapus strip di awal/akhir jika ada
+    
+    if (LEVEL_OVERRIDES[_cleanSlugKey] !== undefined) {
+        return LEVEL_OVERRIDES[_cleanSlugKey];
+    }
+
+    // 🆕 LEVEL_OVERRIDES CHECK (Original fallback untuk keamanan)
+    var _slugKey = lowerText.replace(/\s+/g, "-");
+    if (LEVEL_OVERRIDES[_slugKey] !== undefined) {
+        return LEVEL_OVERRIDES[_slugKey];
+    }
 
    // 🔥 FIX-SUBPILLAR-STRICT: pakai versi ketat (keyword harus di awal)
     var _earlySubPillar = detectSubPillarStrict(text);
