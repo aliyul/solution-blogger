@@ -6122,19 +6122,25 @@ function detectMoneyLevelInternal(text, entityType, _skipHargaFollow) {
     return level;
   }
 
-  function extractSlugFromInput(input) {
-    if (!input) return "";
-    var slug = "";
-    try {
-      var url = new URL(input);
-      var pathname = url.pathname.replace(/\.html$/, "").replace(/\.htm$/, "").replace(/\/$/, "");
-      var segments = pathname.split("/").filter(Boolean);
-      slug = segments[segments.length - 1] || "";
-    } catch (e) { slug = input; }
-    slug = slug.replace(/^\d{4}-\d{2}-/, "").replace(/^\d{4}-/, "").replace(/^\d{2}-/, "").replace(/^\d{4}/, "").replace(/^\d+-/, "").replace(/^\d+/, "");
-    slug = slug.replace(/-/g, " ");
-    return cleanText(slug);
-  }
+function extractSlugFromInput(input) {
+  if (!input) return "";
+  var slug = "";
+  try {
+    var url = new URL(input);
+    var pathname = url.pathname.replace(/\.html$/, "").replace(/\.htm$/, "").replace(/\/$/, "");
+    var segments = pathname.split("/").filter(Boolean);
+    slug = segments[segments.length - 1] || "";
+  } catch (e) { slug = input; }
+  
+  // 🛠️ FIX v23.9.11: HANYA hapus pola tanggal (4 digit), JANGAN hapus angka biasa seperti "1-"
+  // Sebelumnya: .replace(/^\d+/, "") memotong angka "1" di "1-mobil-jayamix"
+  slug = slug.replace(/^\d{4}-\d{2}-\d{2}-/, "") // Hapus pola 2021-08-15-
+             .replace(/^\d{4}-\d{2}-/, "")        // Hapus pola 2021-08-
+             .replace(/^\d{4}-/, "");             // Hapus pola 2021-
+
+  slug = slug.replace(/-/g, " ");
+  return cleanText(slug);
+}
 
   function detectPageLevelFromDOM(entityType) {
     if (typeof window === 'undefined' || !window.location) return null;
