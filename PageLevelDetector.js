@@ -2107,7 +2107,7 @@ var LEVEL_OVERRIDES = {
     jasa: ["jasa","kontraktor","tukang","borongan","renovasi","bangun","perbaikan","perawatan","instalasi","pemasangan","pembongkaran","pembersihan","coring","cutting","grouting","sandblasting","pengeboran","pemancangan","pengecoran","pengelasan","pondasi","bored pile","bor pile","strauss","pancang","waterproofing","epoxy","coating","poles","service","servis","layanan","relief","profil beton","interior","eksterior","konsultan","pembuatan","pasang","finishing","uji tanah","perkuatan tanah","pembatas pengaman","buang puing","saluran drainase","jalan perkerasan","pematangan lahan","lapangan olahraga"],
     desain: ["desain","interior","eksterior","arsitektur","konsep","rencana","gambar kerja","denah","render","visualisasi","3d design","shop drawing"],
     sewa: ["sewa","rental","rent"],
-    material: ["material","bahan","semen","mortar","pasir","batu","besi","baja","kayu","beton","keramik","granit","marmer","gypsum","plafon","paving","bata","batako","hebel","genteng","asbes","atap","baja ringan","galvalum","readymix","ready mix","pipa","cat","kabel","paku","baut","kaca","aluminium","tembaga","kuningan","perunggu","titanium","bambu","rotan","spandek","alderon","bekisting","bondex","waterproofing","perancah","grc","hpl","acp","vinyl","wpc","upvc"],
+    material: ["material","bahan","semen","mortar","pasir","batu","besi","baja","kayu","beton","keramik","granit","marmer","gypsum","plafon","paving","bata","batako","hebel","genteng","asbes","atap","baja ringan","galvalum","readymix","ready mix","batching plant","pipa","cat","kabel","paku","baut","kaca","aluminium","tembaga","kuningan","perunggu","titanium","bambu","rotan","spandek","alderon","bekisting","bondex","waterproofing","perancah","grc","hpl","acp","vinyl","wpc","upvc"],
     produk: ["produk","jual","beli","supplier","distributor","toko","pintu","jendela","pagar","kanopi","railing","gerbang","wastafel","closet","kitchen set","wardrobe","precast","pracetak"],
     artikel: ["artikel","blog","tips","panduan","cara","tutorial","review","ulasan","berita","informasi","update"]
   };
@@ -2123,7 +2123,7 @@ var SEWA_WORDS = [
   'sewa', 'rental', 'rent', 'harian', 'mingguan', 'bulanan', 'tahunan', 
   'per hari', 'per jam', 'per minggu', 'per bulan', 'operator', 
   'self drive', 'lepas kunci', 'include operator', 'sewa alat', 'rental alat',
-  'sewa excavator', 'sewa crane', 'sewa genset', 'sewa batching plant' // Tambahkan frasa spesifik jika perlu
+  'sewa excavator', 'sewa crane', 'sewa genset' // Tambahkan frasa spesifik jika perlu
 ];
 var MATERIAL_WORDS = ['material','bahan','semen','mortar','pasir','batu','batu split','kerikil','besi','baja','kayu','beton',
                       'keramik','granit','marmer','gypsum','plafon','paving','bata','batako','hebel','genteng','asbes','atap',
@@ -2252,6 +2252,7 @@ var MATERIAL_WORDS = ['material','bahan','semen','mortar','pasir','batu','batu s
       "kaca tempered","kaca film","kaca patri","kaca laminated",
       // === Beton ===
       "beton ready mix","beton cor","beton instan",
+      "batching plant",
       // === Wiremesh ===
       "wiremesh",
       // === Paku/sekrup/baut/kawat ===
@@ -2336,7 +2337,7 @@ var MATERIAL_WORDS = ['material','bahan','semen','mortar','pasir','batu','batu s
       "mobile crane","crawler crane","tower crane","dump truck",
       "motor grader","wheel loader","asphalt finisher",
       "asphalt paver","tandem roller","pneumatic tire roller",
-      "cold milling","batching plant","concrete pump",
+      "cold milling","concrete pump",
       "pompa beton","pompa air","jack hammer","forklift",
       "genset","boom lift","skylift","scissor lift","man lift",
       "articulated boom lift","telescopic boom lift",
@@ -4641,6 +4642,23 @@ function detectEntityTypeFromText(text) {
   if (/\bjasa\s+desain\b/i.test(lower)) return "desain";
   if (/\bdesain\s+(interior|eksterior|arsitektur)\b/i.test(lower)) return "desain";
 
+  // ═══════════════════════════════════════════════════════════
+  // 🆕 PATCH: LOGIKA KHUSUS ALAT/FASILITAS (Batching Plant)
+  // Aturan User: Base = Material, Jual = Produk, Sewa = Sewa
+  // ═══════════════════════════════════════════════════════════
+  if (/\bbatching plant\b/i.test(lower)) {
+    // 1. Cek Intent JUAL (Produk)
+    if (/\b(jual|beli|supplier|distributor|toko|shop|dijual|dibeli|unit|stok|stock|baru|bekas|second|import|ekspor|kredit|cicilan)\b/i.test(lower)) {
+      return "produk";
+    }
+    // 2. Cek Intent SEWA
+    if (/\b(sewa|rental|rent|harian|mingguan|bulanan|tahunan|per hari|per jam|operator|self drive|lepas kunci)\b/i.test(lower)) {
+      return "sewa";
+    }
+    // 3. Default Base (Material) - termasuk jika ada kata "harga"
+    return "material"; 
+  }
+  // ═══════════════════════════════════════════════════════════
 if (/^(cara|panduan|tips|tutorial|langkah|apa itu|pengertian|definisi|perbedaan|perbandingan|review)/i.test(lower.trim())) {
   // Jangan langsung return artikel jika ada keyword entity yang kuat
   if (!/\b(jasa|sewa|desain|produk|material)\b/i.test(lower)) {
