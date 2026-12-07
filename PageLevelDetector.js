@@ -2118,11 +2118,32 @@ var LEVEL_OVERRIDES = {
 
   var COMMON_JASA_WORDS = ['tukang','kontraktor','mandor','vendor','supplier','layanan','penyedia','pengrajin','spesialis','biro','firma','perusahaan','penjual jasa','pasang','pemasangan','bangun','renovasi','perbaikan','instalasi','service','servis','konstruksi','pembangunan','cor','gali','urug','angkut','pemotongan','penggalian','pengurugan','pengangkutan','pengeboran','pengelasan','pengecoran','pengecatan','pengukuran','pemasangan','pembongkaran','pembuatan','pengupasan','pemadatan','pengerukan','pemancangan','pengeringan','pembersihan','perataan','pembentukan','persiapan','pemindahan','pengangkatan','pengolahan','pengerjaan','penyelesaian','pemeliharaan','memotong','menggali','mengurug','mengangkat','mengebor','mengelas','mengecor','mengecat','mengukur','memasang','membongkar','membuat','mengupas','memadatkan','mengeruk','memancang'];
 
-  var SEWA_WORDS = ['sewa','rental','rent','alat','mesin','heavy equipment','excavator','bulldozer','crane','backhoe','dozer','vibro','roller','compactor','diesel','hydraulic','mini','besar','kecil','sedang','medium','extra','scaffolding','steger','tenda','terpal','portacamp','toilet portable','tower lamp'];
+  // CARI variabel SEWA_WORDS di script, lalu GANTI dengan ini:
+var SEWA_WORDS = [
+  'sewa', 'rental', 'rent', 'harian', 'mingguan', 'bulanan', 'tahunan', 
+  'per hari', 'per jam', 'per minggu', 'per bulan', 'operator', 
+  'self drive', 'lepas kunci', 'include operator', 'sewa alat', 'rental alat',
+  'sewa excavator', 'sewa crane', 'sewa genset', 'sewa batching plant' // Tambahkan frasa spesifik jika perlu
+];
+var MATERIAL_WORDS = ['material','bahan','semen','mortar','pasir','batu','batu split','kerikil','besi','baja','kayu','beton',
+                      'keramik','granit','marmer','gypsum','plafon','paving','bata','batako','hebel','genteng','asbes','atap',
+                      'baja ringan','galvalum','readymix','ready mix','paku','baut','mur','sekrup','kawat','wiremesh','cat',
+                      'vernis','politur','plamir','lem','pipa','kabel','fitting','kran','kaca','aluminium','tembaga',
+                      'kuningan','perunggu','titanium','bambu','rotan','spandek','alderon','bekisting','bondex',
+                      'waterproofing','perancah','grc','hpl','acp','vinyl','wpc','upvc',
+                      // TAMBAHAN: Brand Beton Ready Mix (Wajib agar tidak tertukar jadi Jasa)
+                       'batching plant','jayamix', 'adhimix', 'holcim', 'scg', 'pionir', 'dynamix', 'farika', 
+                       'karya beton', 'merah putih', 'tiga roda', 'jayamix beton', 'adhimix beton'               
+                     ];
 
-  var MATERIAL_WORDS = ['material','bahan','semen','mortar','pasir','batu','batu split','kerikil','besi','baja','kayu','beton','keramik','granit','marmer','gypsum','plafon','paving','bata','batako','hebel','genteng','asbes','atap','baja ringan','galvalum','readymix','ready mix','paku','baut','mur','sekrup','kawat','wiremesh','cat','vernis','politur','plamir','lem','pipa','kabel','fitting','kran','kaca','aluminium','tembaga','kuningan','perunggu','titanium','bambu','rotan','spandek','alderon','bekisting','bondex','waterproofing','perancah','grc','hpl','acp','vinyl','wpc','upvc'];
-
-  var PRODUK_WORDS = ['produk','jual','beli','supplier','distributor','toko','shop','pagar panel','panel beton','pagar beton','pagar panel beton','kanopi','paving block','u ditch','box culvert','pintu','jendela','kusen','pagar','railing','gerbang','wastafel','closet','kitchen set','wardrobe','lemari','precast','pracetak','beton precast','beton pracetak'];
+  var PRODUK_WORDS = ['produk','jual','beli','supplier','distributor','toko','shop','pagar panel','panel beton',
+                      'pagar beton','pagar panel beton','kanopi','paving block','u ditch','box culvert',
+                      'pintu','jendela','kusen','pagar','railing','gerbang','wastafel','closet','kitchen set',
+                      'wardrobe','lemari','precast','pracetak','beton precast','beton pracetak',
+                      // TAMBAHAN: Nama Alat/Fasilitas sebagai Produk
+  'jual batching plant', 'jual concrete pump', 'jual genset', 'alat berat', 'jual excavator', 'jual crane'
+                     
+                     ];
 
   var DESAIN_WORDS = ['desain','interior','eksterior','arsitektur','layout','denah','gambar','konsep','rencana','modern','minimalis','klasik','tradisional','kontemporer','elegan','luxury','industrial','scandinavian','jepang','rustic','vintage','render','visualisasi','3d','shop drawing','tata ruang'];
 
