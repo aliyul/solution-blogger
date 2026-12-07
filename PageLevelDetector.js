@@ -280,7 +280,6 @@ var LEVEL_OVERRIDES = {
   "scg-beton": "variant",
   "scg-readymix-indonesia": "variant",
   "pt-scg-readymix-indonesia": "variant",
-  "holcim-ready-mix": "variant",
   "adhimix-ready-mix": "variant",
   "adhimix-rmc": "variant",
   "adhimix-retail": "variant",
