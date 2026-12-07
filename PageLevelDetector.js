@@ -5324,7 +5324,7 @@ if (/^(cara|panduan|tips|tutorial|langkah|apa itu|pengertian|definisi|perbedaan|
   //   - PATCH 5: Location Override (MC selalu)
   //   - General Logic
   // ═══════════════════════════════════════════════════════════
-    function detectMoneyLevelInternal(text, entityType, _skipHargaFollow) {
+function detectMoneyLevelInternal(text, entityType, _skipHargaFollow) {
     var lowerText = text.toLowerCase();
     // 🆕 LEVEL_OVERRIDES CHECK
   var _slugKey = lowerText.replace(/\s+/g, "-");
