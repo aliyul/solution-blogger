@@ -343,10 +343,16 @@ var LEVEL_OVERRIDES = {
   "pionir-beton-terdekat": "money-child",
   "fresh-beton-terdekat": "money-child",
   "karya-beton-terdekat": "money-child",
+  "karya-beton-tanjung-priok": "money-child",
   "farika-beton-terdekat": "money-child",
   "cor-beton-terdekat": "money-child",
   "batching-plant-terdekat": "money-child",
-   "ready-mix-murah": "variant",
+
+  "karya-beton-sudhira": "variant",
+  "karya-beton-readymix": "variant",
+  "batching-plant-karya-beton": "variant",
+       
+  "ready-mix-murah": "variant",
   "harga-ready-mix-murah": "variant",
 
   // ─── MONEY PAGES (Level 5) ───
