@@ -312,6 +312,7 @@ var LEVEL_OVERRIDES = {
   "harga-cor-beton-rumah-tinggal-per-m3": "variant",
   
   // Harga Brand Spesifik
+  "batching-plant-pionirbeton": "variant",
   "harga-beton-ready-mix-pionir": "variant",
   "harga-beton-ready-mix-holcim": "variant",
   "harga-beton-ready-mix-jayamix": "variant",
