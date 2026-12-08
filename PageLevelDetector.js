@@ -307,6 +307,7 @@ var LEVEL_OVERRIDES = {
   "harga-cor-beton-k225-per-m3": "variant",
   "harga-beton-cor-k300-holcim": "variant",
   "harga-cor-beton-holcim-per-m3": "variant",
+  "harga-ready-mix-holcim": "variant",
   "harga-cor-beton-jalan-per-m3": "variant",
   "harga-cor-beton-dinding": "variant",
   "harga-cor-beton-untuk-rumah": "variant",
