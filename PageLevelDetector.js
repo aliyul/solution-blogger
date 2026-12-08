@@ -220,6 +220,7 @@ var LEVEL_OVERRIDES = {
   "karya-beton": "money-page",
   "farika-beton": "money-page",
 
+  "plant-farika-beton": "variant",
   // ─── VARIANTS (Level 7) - Mutu, Analisa, Cara ───
   "harga-ready-mix-k-200": "variant",
   "harga-ready-mix-k-225": "variant",
