@@ -213,7 +213,7 @@ var LEVEL_OVERRIDES = {
   // Brand Hubs
   "jayamix": "money-page",
   "adhimix": "money-page",
-  "scg-readymix": "money-page",
+  "scg-ready-mix": "money-page",
   "holcim-ready-mix": "money-page",
   "pionir-beton": "money-page",
   "fresh-beton": "money-page",
