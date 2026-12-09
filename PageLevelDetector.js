@@ -4721,6 +4721,31 @@ function detectEntityTypeFromText(text) {
   // 🩹 FIX v23.9.11: Perbaiki false positive "jasa eksterior" → desain
   if (/\bjasa\s+desain\b/i.test(lower)) return "desain";
   if (/\bdesain\s+(interior|eksterior|arsitektur)\b/i.test(lower)) return "desain";
+
+  // ═══════════════════════════════════════════════════════════
+  // 🆕 PATCH: PRODUK SPECIFIC NAMES (Priority Check)
+  // Cek nama produk spesifik SEBELUM cek material umum
+  // ═══════════════════════════════════════════════════════════
+  var produkSpecificNames = [
+    "buis beton", "box culvert", "u ditch", "gorong gorong",
+    "pipa beton", "saluran beton", "kanstin", "paving block",
+    "panel beton", "pagar panel", "pagar brc", "pagar besi",
+    "tiang pancang", "bore pile", "strauss pile", "mini pile",
+    "spun pile", "sheet pile", "micropile", "half slab",
+    "sloof beton", "kolom praktis", "roster beton", "grass block",
+    "beton precast", "precast beton", "beton pracetak",
+    "wall panel", "wallpanel", "wall moulding", "wainscoting"
+  ];
+  
+  for (var i = 0; i < produkSpecificNames.length; i++) {
+    if (lower.indexOf(produkSpecificNames[i]) !== -1) {
+      // Kecuali jika ada konteks "jasa" atau "sewa" yang eksplisit
+      if (!/\b(jasa|pasang|pemasangan|sewa|rental)\b/i.test(lower)) {
+        log('🎯 [PATCH] Detect as PRODUK (specific name: ' + produkSpecificNames[i] + ')', 'ENTITY');
+        return "produk";
+      }
+    }
+  }
   
   if (/^(cara|panduan|tips|tutorial|langkah|apa itu|pengertian|definisi|perbedaan|perbandingan|review)/i.test(lower.trim())) {
     if (!/\b(jasa|sewa|desain|produk|material)\b/i.test(lower)) {
