@@ -1299,6 +1299,7 @@ var LEVEL_OVERRIDES = {
   // ═══════════════════════════════════════════════════════
   "pipa-beton": "money-master",
   "saluran-beton": "money-master",
+  "buis-beton": "money-master",
 
   // ═══════════════════════════════════════════════════════
   // 2. DOWNGRADE: Money Page ➔ Variant (Buis Beton)
