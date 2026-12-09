@@ -2362,7 +2362,7 @@ var MATERIAL_WORDS = ['material','bahan','semen','mortar','pasir','batu','batu s
       "mesin potong","chainsaw","gergaji mesin",
       "pompa celup","pompa submersible","pompa sentrifugal",
       "pompa transfer","kompresor angin","compressor",
-      "scaffolding","steger","tenda","terpal",
+      "steger","tenda","terpal",
       "toilet portable","portacamp","tower lamp","lampu sorot",
       "bekisting","screed","mesin screed","trowel","mesin trowel",
       "stamper","mesin stamper",
@@ -4647,12 +4647,9 @@ function detectEntityTypeFromText(text) {
   var lower = text.toLowerCase();
   
   // ═══════════════════════════════════════════════════════════
-  // 🆕 PATCH v23.9.11: PRIORITAS "PRODUK" SEBELUM JASA/MATERIAL
+  // 🆕 PATCH v23.9.12: PRIORITAS "PRODUK" SEBELUM JASA/MATERIAL
   // ═══════════════════════════════════════════════════════════
-  // Jika slug mengandung kata "produk" atau "daftar" atau "perbandingan-produk"
-  // → WAJIB detect sebagai "produk", bukan jasa/material
   if (/\bproduk\b/i.test(lower)) {
-    // Kecuali jika ada konteks jasa yang sangat kuat
     var hasStrongJasaContext = /\b(jasa|kontraktor|tukang|borongan|renovasi|bangun|perbaikan|instalasi|pemasangan|pembuatan|pasang|finishing)\b/i.test(lower);
     var hasStrongMaterialContext = /\b(material|bahan|semen|pasir|batu|besi|baja|kayu|keramik|granit|marmer|gypsum|paving|bata|batako|hebel|genteng|asbes|atap|baja ringan|galvalum|readymix|ready mix|pipa|cat|kabel|paku|baut|kaca|aluminium)\b/i.test(lower) && !/\bproduk\b/i.test(lower);
     
@@ -4663,16 +4660,15 @@ function detectEntityTypeFromText(text) {
   }
   
   // ═══════════════════════════════════════════════════════════
-  // 🆕 PATCH v23.9.11: PRIORITAS "DAFTAR" SEBELUM JASA/MATERIAL
+  // 🆕 PATCH v23.9.12: PRIORITAS "DAFTAR" SEBELUM JASA/MATERIAL
   // ═══════════════════════════════════════════════════════════
-  // Jika slug diawali "daftar-" → kemungkinan besar produk katalog
   if (/^daftar-/i.test(lower) || /\bdaftar\s+produk\b/i.test(lower)) {
     log('🎯 [PATCH] Detect as PRODUK (keyword "daftar" found)', 'ENTITY');
     return "produk";
   }
   
   // ═══════════════════════════════════════════════════════════
-  // 🆕 PATCH v23.9.11: PRIORITAS "PERBANDINGAN" SEBELUM JASA
+  // 🆕 PATCH v23.9.12: PRIORITAS "PERBANDINGAN" SEBELUM JASA
   // ═══════════════════════════════════════════════════════════
   if (/^perbandingan-/i.test(lower) || /\bperbandingan\s+produk\b/i.test(lower)) {
     log('🎯 [PATCH] Detect as PRODUK (keyword "perbandingan" found)', 'ENTITY');
@@ -4680,37 +4676,81 @@ function detectEntityTypeFromText(text) {
   }
   
   // ═══════════════════════════════════════════════════════════
-  // 🆕 PATCH v23.9.11: FIX FALSE POSITIVE JASA TRIGGERS
+  // 🆕🆕 PATCH v23.9.12: FIX "perbandingan-material-*" → MATERIAL
+  // ═══════════════════════════════════════════════════════════
+  // Masalah: "perbandingan-material-finishing-interior" terdeteksi jasa
+  // karena "finishing" ada di ENTITY_TRIGGERS.jasa
+  if (/^perbandingan-material\b/i.test(lower) || /^daftar-material\b/i.test(lower)) {
+    log('🎯 [PATCH] Detect as MATERIAL (perbandingan-material prefix)', 'ENTITY');
+    return "material";
+  }
+  
+  // ═══════════════════════════════════════════════════════════
+  // 🆕🆕 PATCH v23.9.12: FIX "perbandingan-[material-keyword]" → MATERIAL
+  // ═══════════════════════════════════════════════════════════
+  // Masalah: "perbandingan-waterproofing-pelapis" terdeteksi artikel
+  // karena "waterproofing" tidak ada di cek early return
+  var materialKeywordsInSlug = [
+    "waterproofing", "pelapis", "geosintetik", "drainase",
+    "modular", "prefabrikasi", "insulasi", "akustik",
+    "fasad", "plumbing", "saluran", "atap", "penutup",
+    "dinding", "interior", "finishing", "kelistrikan",
+    "konstruksi khusus", "struktur bangunan",
+    "beton", "baja", "besi", "kayu", "semen", "pasir",
+    "keramik", "granit", "marmer", "gypsum", "paving",
+    "bata", "batako", "hebel", "genteng", "asbes",
+    "baja ringan", "galvalum", "readymix", "ready mix",
+    "pipa", "cat", "kabel", "paku", "baut", "kaca",
+    "aluminium", "tembaga", "kuningan", "perunggu",
+    "titanium", "bambu", "rotan", "spandek", "alderon",
+    "bekisting", "bondex", "perancah", "grc", "hpl",
+    "acp", "vinyl", "wpc", "upvc", "wiremesh",
+    "scaffolding", "steger"
+  ];
+  
+  if (/^perbandingan\b/i.test(lower) || /^daftar\b/i.test(lower)) {
+    for (var mk = 0; mk < materialKeywordsInSlug.length; mk++) {
+      if (lower.indexOf(materialKeywordsInSlug[mk]) !== -1) {
+        log('🎯 [PATCH] Detect as MATERIAL (perbandingan + keyword: ' + materialKeywordsInSlug[mk] + ')', 'ENTITY');
+        return "material";
+      }
+    }
+  }
+  
+  // ═══════════════════════════════════════════════════════════
+  // 🆕🆕 PATCH v23.9.12: FIX FALSE POSITIVE JASA TRIGGERS
   // ═══════════════════════════════════════════════════════════
   // Hapus "saluran drainase", "pondasi", "jalan perkerasan" dari deteksi jasa
-  // jika ada konteks produk
-  if (/\bproduk\b/i.test(lower)) {
+  // jika ada konteks produk/material
+  if (/\bproduk\b|\bmaterial\b|\bperbandingan\b/i.test(lower)) {
     lower = lower.replace(/\bsaluran drainase\b/gi, ' ');
     lower = lower.replace(/\bpondasi\b/gi, ' ');
     lower = lower.replace(/\bjalan perkerasan\b/gi, ' ');
     lower = lower.replace(/\bpematangan lahan\b/gi, ' ');
+    lower = lower.replace(/\bfinishing\b/gi, ' '); // ← TAMBAHAN: cegah finishing → jasa
   }
   
   // ═══════════════════════════════════════════════════════════
-  // 🆕 PATCH v23.9.11: FIX FALSE POSITIVE MATERIAL TRIGGERS
+  // 🆕🆕 PATCH v23.9.12: FIX "scaffolding" → MATERIAL (BUKAN SEWA)
   // ═══════════════════════════════════════════════════════════
-  // Jika slug adalah nama produk spesifik (bukan material mentah)
-  // → detect sebagai produk, bukan material
-  var produkSpecificNames = [
-    "buis beton", "box culvert", "u ditch", "gorong gorong",
-    "pipa beton", "saluran beton", "kanstin", "paving block",
-    "panel beton", "pagar panel", "pagar brc", "pagar besi"
-  ];
+  // Masalah: "scaffolding" ada di SEWA_WORDS, terdeteksi sewa
+  // padahal tanpa kata "sewa/rental" harusnya material
+  if (/\bscaffolding\b/i.test(lower) || /\bsteger\b/i.test(lower)) {
+    if (!/\b(sewa|rental|rent)\b/i.test(lower)) {
+      log('🎯 [PATCH] Detect as MATERIAL (scaffolding tanpa sewa)', 'ENTITY');
+      return "material";
+    }
+  }
   
-  for (var i = 0; i < produkSpecificNames.length; i++) {
-    if (lower.indexOf(produkSpecificNames[i]) !== -1) {
-      // Cek apakah ada konteks "produk" atau "daftar"
-      if (/\bproduk\b|\bdaftar\b|\bperbandingan\b/i.test(lower) || 
-          lower === produkSpecificNames[i] ||
-          lower.replace(/\.html?$/i, '').trim() === produkSpecificNames[i]) {
-        log('🎯 [PATCH] Detect as PRODUK (specific product name: ' + produkSpecificNames[i] + ')', 'ENTITY');
-        return "produk";
-      }
+  // ═══════════════════════════════════════════════════════════
+  // 🆕🆕 PATCH v23.9.12: FIX "finishing interior" → MATERIAL
+  // ═══════════════════════════════════════════════════════════
+  // Masalah: "finishing" di ENTITY_TRIGGERS.jasa, tapi "finishing interior"
+  // tanpa kata "jasa" harusnya material
+  if (/\bfinishing\s+interior\b/i.test(lower) || /\bfinishing\s+eksterior\b/i.test(lower)) {
+    if (!/\bjasa\s+finishing\b/i.test(lower)) {
+      log('🎯 [PATCH] Detect as MATERIAL (finishing interior tanpa jasa)', 'ENTITY');
+      return "material";
     }
   }
   
@@ -4724,7 +4764,6 @@ function detectEntityTypeFromText(text) {
 
   // ═══════════════════════════════════════════════════════════
   // 🆕 PATCH: PRODUK SPECIFIC NAMES (Priority Check)
-  // Cek nama produk spesifik SEBELUM cek material umum
   // ═══════════════════════════════════════════════════════════
   var produkSpecificNames = [
     "buis beton", "box culvert", "u ditch", "gorong gorong",
@@ -4739,7 +4778,6 @@ function detectEntityTypeFromText(text) {
   
   for (var i = 0; i < produkSpecificNames.length; i++) {
     if (lower.indexOf(produkSpecificNames[i]) !== -1) {
-      // Kecuali jika ada konteks "jasa" atau "sewa" yang eksplisit
       if (!/\b(jasa|pasang|pemasangan|sewa|rental)\b/i.test(lower)) {
         log('🎯 [PATCH] Detect as PRODUK (specific name: ' + produkSpecificNames[i] + ')', 'ENTITY');
         return "produk";
@@ -4748,7 +4786,8 @@ function detectEntityTypeFromText(text) {
   }
   
   if (/^(cara|panduan|tips|tutorial|langkah|apa itu|pengertian|definisi|perbedaan|perbandingan|review)/i.test(lower.trim())) {
-    if (!/\b(jasa|sewa|desain|produk|material)\b/i.test(lower)) {
+    // 🆕 TAMBAH: cek material keywords juga
+    if (!/\b(jasa|sewa|desain|produk|material|waterproofing|geosintetik|modular|prefabrikasi|scaffolding|finishing|insulasi|fasad|plumbing|drainase|atap|dinding|interior|kelistrikan|konstruksi khusus)\b/i.test(lower)) {
       return "artikel";
     }
   }
