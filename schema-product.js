@@ -383,42 +383,55 @@
     return hint;
   }
 
-   (function earlyExitCheck() {
-    const pageLevel = document.body && document.body.getAttribute('data-page-level');
-    const contentFocus = document.body && document.body.getAttribute('data-content-focus');
+// ═══ GAMBAR: SELALU JALAN, TERPISAH DARI SCHEMA ═══
+// Dipanggil setelah PLD ready, sebelum earlyExitCheck
+function ensureImageForEligibleLevels() {
+  const pageLevel = getPageLevelFromPLD();
+  if (!pageLevel) return;
+  if (!isImageEligible(pageLevel)) return;
+  try { 
+    fixImagesToFormat1(); 
+    log(`📸 GAMBAR di-insert untuk level=${pageLevel}`, "IMAGE");
+  } catch(e) {
+    log(`⚠️ Image insert gagal: ${e.message}`, "ERROR");
+  }
+}
 
-    if (!pageLevel) {
-      window.__AUTOSCHEMA_HYBRID_SKIP_REASON = null;
-      return;
-    }
+(function earlyExitCheck() {
+  const pageLevel = document.body && document.body.getAttribute('data-page-level');
+  const contentFocus = document.body && document.body.getAttribute('data-content-focus');
 
-    const MONEY_LEVELS = ['money-master', 'money-page', 'money-child', 'variant', 'sub-variant'];
-    const isMoneyLevel = MONEY_LEVELS.indexOf(pageLevel) !== -1;
-
-    // 🩹 FIX-GAMBAR-PILLAR: Jalankan insert gambar untuk level pillar SEBELUM early-exit
-    if (!isMoneyLevel) {
-      const imageEligibleLevels = ['pillar', 'sub-pillar-tipe-1', 'sub-pillar-tipe-2'];
-      if (imageEligibleLevels.indexOf(pageLevel) !== -1) {
-        // Jalankan insert gambar secara mandiri
-        try { fixImagesToFormat1(); } catch(e) {}
-      }
-      
-      window.__AUTOSCHEMA_HYBRID_SKIP_REASON = 'not-money-level';
-      if (DEBUG_MODE) console.log(`⏸️ [AutoSchema Hybrid v5.7f-LITE] SKIP SCHEMA: level "${pageLevel}" bukan money level (Gambar tetap di-insert jika eligible)`);
-      return;
-    }
-
-    if (contentFocus === 'INFORMASI') {
-      window.__AUTOSCHEMA_HYBRID_SKIP_REASON = 'money-informasi';
-      if (DEBUG_MODE) console.log(`⏸️ [AutoSchema Hybrid v5.7f-LITE] SKIP: money level + INFORMASI`);
-      return;
-    }
-
+  if (!pageLevel) {
     window.__AUTOSCHEMA_HYBRID_SKIP_REASON = null;
-    if (CONFIG.DEBUG) {
-      console.log(`✅ [AutoSchema Hybrid v5.7f-LITE] LAYAK: level=${pageLevel}, focus=${contentFocus}`);
-    }
-  })();
+    return;
+  }
+
+  // ✅ SATU CALL untuk SEMUA level eligible — tidak ada jalur yang bolong
+  ensureImageForEligibleLevels();
+
+  const MONEY_LEVELS = ['money-master', 'money-page', 'money-child', 'variant', 'sub-variant'];
+  const isMoneyLevel = MONEY_LEVELS.indexOf(pageLevel) !== -1;
+
+  // 🩹 FIX-GAMBAR-PILLAR: Skip schema untuk level pillar, tapi gambar sudah di-insert
+  if (!isMoneyLevel) {
+    window.__AUTOSCHEMA_HYBRID_SKIP_REASON = 'not-money-level';
+    if (DEBUG_MODE) console.log(`⏸️ [AutoSchema Hybrid v5.7g] SKIP SCHEMA: level "${pageLevel}" bukan money level (Gambar sudah di-insert via ensureImageForEligibleLevels)`);
+    return;
+  }
+
+  // 🩹 FIX-GAMBAR-MONEY-INFORMASI: Skip schema untuk money+INFORMASI, tapi gambar sudah di-insert
+  if (contentFocus === 'INFORMASI') {
+    window.__AUTOSCHEMA_HYBRID_SKIP_REASON = 'money-informasi';
+    if (DEBUG_MODE) console.log(`⏸️ [AutoSchema Hybrid v5.7g] SKIP SCHEMA: money level + INFORMASI (Gambar sudah di-insert via ensureImageForEligibleLevels)`);
+    return;
+  }
+
+  // Kalau sampai sini, berarti money level + bukan INFORMASI → lanjut generate schema
+  window.__AUTOSCHEMA_HYBRID_SKIP_REASON = null;
+  if (CONFIG.DEBUG) {
+    console.log(`✅ [AutoSchema Hybrid v5.7g] LAYAK: level=${pageLevel}, focus=${contentFocus}`);
+  }
+})();
 
   if (window.__AUTOSCHEMA_HYBRID_SKIP_REASON) {
     return;
