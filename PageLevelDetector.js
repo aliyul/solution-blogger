@@ -4645,154 +4645,204 @@ var MATERIAL_WORDS = ['material','bahan','semen','mortar','pasir','batu','batu s
 function detectEntityTypeFromText(text) {
   if (!text) return null;
   var lower = text.toLowerCase();
-
-  // 🩹 FIX v23.9.11: Perbaiki false positive "jasa eksterior" → desain
-  // RULE BARU: 
-  //   - "jasa desain X" → desain
-  //   - "desain X" (tanpa jasa) → desain
-  //   - "jasa interior/eksterior" (tanpa "desain") → jatuh ke logika berikutnya (jasa)
-  if (/\bjasa\s+desain\b/i.test(lower)) return "desain";
-  if (/\bdesain\s+(interior|eksterior|arsitektur)\b/i.test(lower)) return "desain";
-
+  
   // ═══════════════════════════════════════════════════════════
-  // 🆕 PATCH: LOGIKA KHUSUS ALAT/FASILITAS (Batching Plant)
-  // Aturan User: Base = Material, Jual = Produk, Sewa = Sewa
+  // 🆕 PATCH v23.9.11: PRIORITAS "PRODUK" SEBELUM JASA/MATERIAL
   // ═══════════════════════════════════════════════════════════
-  if (/\bbatching plant\b/i.test(lower)) {
-    // 1. Cek Intent JUAL (Produk)
-    if (/\b(jual|beli|supplier|distributor|toko|shop|dijual|dibeli|unit|stok|stock|baru|bekas|second|import|ekspor|kredit|cicilan)\b/i.test(lower)) {
+  // Jika slug mengandung kata "produk" atau "daftar" atau "perbandingan-produk"
+  // → WAJIB detect sebagai "produk", bukan jasa/material
+  if (/\bproduk\b/i.test(lower)) {
+    // Kecuali jika ada konteks jasa yang sangat kuat
+    var hasStrongJasaContext = /\b(jasa|kontraktor|tukang|borongan|renovasi|bangun|perbaikan|instalasi|pemasangan|pembuatan|pasang|finishing)\b/i.test(lower);
+    var hasStrongMaterialContext = /\b(material|bahan|semen|pasir|batu|besi|baja|kayu|keramik|granit|marmer|gypsum|paving|bata|batako|hebel|genteng|asbes|atap|baja ringan|galvalum|readymix|ready mix|pipa|cat|kabel|paku|baut|kaca|aluminium)\b/i.test(lower) && !/\bproduk\b/i.test(lower);
+    
+    if (!hasStrongJasaContext || /\bdaftar-produk\b|\bperbandingan-produk\b|\bproduk-konstruksi\b/i.test(lower)) {
+      log('🎯 [PATCH] Detect as PRODUK (keyword "produk" found)', 'ENTITY');
       return "produk";
     }
-    // 2. Cek Intent SEWA
-    if (/\b(sewa|rental|rent|harian|mingguan|bulanan|tahunan|per hari|per jam|operator|self drive|lepas kunci)\b/i.test(lower)) {
-      return "sewa";
-    }
-    // 3. Default Base (Material) - termasuk jika ada kata "harga"
-    return "material"; 
   }
+  
   // ═══════════════════════════════════════════════════════════
-if (/^(cara|panduan|tips|tutorial|langkah|apa itu|pengertian|definisi|perbedaan|perbandingan|review)/i.test(lower.trim())) {
-  // Jangan langsung return artikel jika ada keyword entity yang kuat
-  if (!/\b(jasa|sewa|desain|produk|material)\b/i.test(lower)) {
-    return "artikel";
+  // 🆕 PATCH v23.9.11: PRIORITAS "DAFTAR" SEBELUM JASA/MATERIAL
+  // ═══════════════════════════════════════════════════════════
+  // Jika slug diawali "daftar-" → kemungkinan besar produk katalog
+  if (/^daftar-/i.test(lower) || /\bdaftar\s+produk\b/i.test(lower)) {
+    log('🎯 [PATCH] Detect as PRODUK (keyword "daftar" found)', 'ENTITY');
+    return "produk";
   }
+  
+  // ═══════════════════════════════════════════════════════════
+  // 🆕 PATCH v23.9.11: PRIORITAS "PERBANDINGAN" SEBELUM JASA
+  // ═══════════════════════════════════════════════════════════
+  if (/^perbandingan-/i.test(lower) || /\bperbandingan\s+produk\b/i.test(lower)) {
+    log('🎯 [PATCH] Detect as PRODUK (keyword "perbandingan" found)', 'ENTITY');
+    return "produk";
+  }
+  
+  // ═══════════════════════════════════════════════════════════
+  // 🆕 PATCH v23.9.11: FIX FALSE POSITIVE JASA TRIGGERS
+  // ═══════════════════════════════════════════════════════════
+  // Hapus "saluran drainase", "pondasi", "jalan perkerasan" dari deteksi jasa
+  // jika ada konteks produk
+  if (/\bproduk\b/i.test(lower)) {
+    lower = lower.replace(/\bsaluran drainase\b/gi, ' ');
+    lower = lower.replace(/\bpondasi\b/gi, ' ');
+    lower = lower.replace(/\bjalan perkerasan\b/gi, ' ');
+    lower = lower.replace(/\bpematangan lahan\b/gi, ' ');
+  }
+  
+  // ═══════════════════════════════════════════════════════════
+  // 🆕 PATCH v23.9.11: FIX FALSE POSITIVE MATERIAL TRIGGERS
+  // ═══════════════════════════════════════════════════════════
+  // Jika slug adalah nama produk spesifik (bukan material mentah)
+  // → detect sebagai produk, bukan material
+  var produkSpecificNames = [
+    "buis beton", "box culvert", "u ditch", "gorong gorong",
+    "pipa beton", "saluran beton", "kanstin", "paving block",
+    "panel beton", "pagar panel", "pagar brc", "pagar besi"
+  ];
+  
+  for (var i = 0; i < produkSpecificNames.length; i++) {
+    if (lower.indexOf(produkSpecificNames[i]) !== -1) {
+      // Cek apakah ada konteks "produk" atau "daftar"
+      if (/\bproduk\b|\bdaftar\b|\bperbandingan\b/i.test(lower) || 
+          lower === produkSpecificNames[i] ||
+          lower.replace(/\.html?$/i, '').trim() === produkSpecificNames[i]) {
+        log('🎯 [PATCH] Detect as PRODUK (specific product name: ' + produkSpecificNames[i] + ')', 'ENTITY');
+        return "produk";
+      }
+    }
+  }
+  
+  // ═══════════════════════════════════════════════════════════
+  // LOGIKA ASLI (TETAP DIPERTAHANKAN)
+  // ═══════════════════════════════════════════════════════════
+  
+  // 🩹 FIX v23.9.11: Perbaiki false positive "jasa eksterior" → desain
+  if (/\bjasa\s+desain\b/i.test(lower)) return "desain";
+  if (/\bdesain\s+(interior|eksterior|arsitektur)\b/i.test(lower)) return "desain";
+  
+  if (/^(cara|panduan|tips|tutorial|langkah|apa itu|pengertian|definisi|perbedaan|perbandingan|review)/i.test(lower.trim())) {
+    if (!/\b(jasa|sewa|desain|produk|material)\b/i.test(lower)) {
+      return "artikel";
+    }
+  }
+  
+  if (/\b(sewa|rental)\b/i.test(lower)) {
+    var _hasJasaExplicit = /\b(jasa|layanan|kontraktor|tukang|borongan)\b/i.test(lower);
+    var _hasDesainExplicit = /\b(desain|arsitektur|render|gambar kerja|shop drawing|visualisasi)\b/i.test(lower);
+    if (!_hasJasaExplicit && !_hasDesainExplicit) return "sewa";
+  }
+  
+  for (var i = 0; i < ENTITY_PRIORITY.length; i++) {
+    var entity = ENTITY_PRIORITY[i];
+    var triggers = ENTITY_TRIGGERS[entity] || [];
+    for (var j = 0; j < triggers.length; j++) {
+      if (rx(triggers[j]).test(lower)) return entity;
+    }
+  }
+  
+  if (lower.indexOf("jasa") !== -1 || lower.indexOf("kontraktor") !== -1 || lower.indexOf("tukang") !== -1) return "jasa";
+  if (lower.indexOf("sewa") !== -1 || lower.indexOf("rental") !== -1) return "sewa";
+  if (lower.indexOf("desain") !== -1 || lower.indexOf("interior") !== -1) return "desain";
+  if (lower.indexOf("material") !== -1 || lower.indexOf("bahan") !== -1) return "material";
+  if (lower.indexOf("produk") !== -1 || lower.indexOf("jual") !== -1) return "produk";
+  
+  for (var m = 0; m < MATERIAL_WORDS.length; m++) {
+    if (rx(MATERIAL_WORDS[m]).test(lower)) return "material";
+  }
+  
+  var hasSewaWord = false;
+  var matchedSewaWord = null;
+  for (var s = 0; s < SEWA_WORDS.length; s++) {
+    if (rx(SEWA_WORDS[s]).test(lower)) {
+      hasSewaWord = true;
+      matchedSewaWord = SEWA_WORDS[s];
+      break;
+    }
+  }
+  
+  if (hasSewaWord) {
+    var hasProdukContext = /\b(harga|jual|beli|supplier|distributor|toko|shop|dijual|dibeli|unit|stok|stock|baru|bekas|second|import|ekspor|kredit|cicilan)\b/i.test(lower);
+    var hasSewaContext = /\b(sewa|rental|rent|harian|mingguan|bulanan|tahunan|per hari|per jam|per minggu|per bulan|operator|self drive|lepas kunci|include operator|tanpa operator)\b/i.test(lower);
+    var hasJasaContext = /\b(jasa|layanan|service|servis)\b/i.test(lower);
+    if (hasJasaContext) return "jasa";
+    if (hasProdukContext && !hasSewaContext) return "produk";
+    if (hasSewaContext) return "sewa";
+    return "sewa";
+  }
+  
+  for (var p = 0; p < PRODUK_WORDS.length; p++) {
+    if (rx(PRODUK_WORDS[p]).test(lower)) return "produk";
+  }
+  
+  for (var d = 0; d < DESAIN_WORDS.length; d++) {
+    if (rx(DESAIN_WORDS[d]).test(lower)) return "desain";
+  }
+  
+  var hasJasaVerbSignal = /\b(jasa|pasang|borongan|tukang|bongkar|gali|urug|cor|bor|coring|renovasi|perbaikan|instalasi|service|servis|bangun|las|grouting|cutting|drilling|sandblasting|pancang|pemancangan|pengecoran|pengeboran)\b/i.test(lower);
+  var hasProdukTxSignal = /\b(harga|jual|beli|supplier|distributor|ready|stok|stock|unit|batang|lembar|keping)\b/i.test(lower);
+  
+  if (hasJasaVerbSignal && !hasProdukTxSignal) {
+    var jasaNamesRL = ENTITY_BASE_NAMES.jasa || [];
+    for (var jnRL = 0; jnRL < jasaNamesRL.length; jnRL++) {
+      if (lower.indexOf(jasaNamesRL[jnRL]) !== -1) return "jasa";
+    }
+  }
+  
+  var bestMatchRL = { entity: null, length: 0, name: null, priority: 99 };
+  for (var epRL = 0; epRL < ENTITY_PRIORITY.length; epRL++) {
+    var entRL = ENTITY_PRIORITY[epRL];
+    if (!ENTITY_BASE_NAMES[entRL]) continue;
+    var namesRL = ENTITY_BASE_NAMES[entRL];
+    for (var nRL = 0; nRL < namesRL.length; nRL++) {
+      var nameRL = namesRL[nRL];
+      if (lower.indexOf(nameRL) === -1) continue;
+      var isBetterRL = false;
+      if (nameRL.length > bestMatchRL.length) isBetterRL = true;
+      else if (nameRL.length === bestMatchRL.length && epRL < bestMatchRL.priority) isBetterRL = true;
+      if (isBetterRL) {
+        bestMatchRL = { entity: entRL, length: nameRL.length, name: nameRL, priority: epRL };
+      }
+    }
+  }
+  
+  if (bestMatchRL.entity) {
+    var matchName = bestMatchRL.name;
+    var entitiesForBaseName = [];
+    for (var entScan in ENTITY_BASE_NAMES) {
+      if (!ENTITY_BASE_NAMES.hasOwnProperty(entScan)) continue;
+      var baseListScan = ENTITY_BASE_NAMES[entScan];
+      for (var bsScan = 0; bsScan < baseListScan.length; bsScan++) {
+        if (baseListScan[bsScan] === matchName) {
+          entitiesForBaseName.push(entScan);
+          break;
+        }
+      }
+    }
+    
+    if (entitiesForBaseName.length >= 2) {
+      var hasProdukCtx = /\b(harga|jual|beli|supplier|distributor|ready|stok|stock|unit|batang|lembar|keping|ukuran|dimensi|spesifikasi|mutu|k\d+|fc|sni|grade|ton|kg|m3|per kubik|per batang|per lembar)\b/i.test(lower);
+      var hasJasaCtx = /\b(jasa|pasang|borongan|tukang|pemancangan|pengeboran|pancang|bor|pile|bongkar|gali|urug|cor|las|bending|cutting|coring|grouting|renovasi|perbaikan|instalasi|service|servis|bangun|pembuatan|pemasangan|pengerjaan|proyek)\b/i.test(lower);
+      var hasSewaCtx = /\b(sewa|rental|rent|harian|mingguan|bulanan|tahunan|operator|self drive|lepas kunci)\b/i.test(lower);
+      var hasDesainCtx = /\b(desain|gambar|render|visualisasi|3d|2d|animasi|walkthrough|konsep|layout)\b/i.test(lower);
+      
+      if (hasDesainCtx && entitiesForBaseName.indexOf('desain') !== -1 && !hasJasaCtx && !hasProdukCtx) return "desain";
+      if (hasSewaCtx && entitiesForBaseName.indexOf('sewa') !== -1 && !hasProdukCtx) return "sewa";
+      if (hasJasaCtx && hasProdukCtx) return "jasa";
+      if (hasJasaCtx && entitiesForBaseName.indexOf('jasa') !== -1) return "jasa";
+      if (hasProdukCtx && entitiesForBaseName.indexOf('produk') !== -1) return "produk";
+      
+      var priorityOrder = ["jasa","sewa","desain","produk","material","artikel"];
+      for (var po = 0; po < priorityOrder.length; po++) {
+        if (entitiesForBaseName.indexOf(priorityOrder[po]) !== -1) return priorityOrder[po];
+      }
+    }
+    return bestMatchRL.entity;
+  }
+  
+  return null;
 }
-
-    if (/\b(sewa|rental)\b/i.test(lower)) {
-      var _hasJasaExplicit = /\b(jasa|layanan|kontraktor|tukang|borongan)\b/i.test(lower);
-      var _hasDesainExplicit = /\b(desain|arsitektur|render|gambar kerja|shop drawing|visualisasi)\b/i.test(lower);
-      if (!_hasJasaExplicit && !_hasDesainExplicit) return "sewa";
-    }
-
-    for (var i = 0; i < ENTITY_PRIORITY.length; i++) {
-      var entity = ENTITY_PRIORITY[i];
-      var triggers = ENTITY_TRIGGERS[entity] || [];
-      for (var j = 0; j < triggers.length; j++) {
-        if (rx(triggers[j]).test(lower)) return entity;
-      }
-    }
-
-    if (lower.indexOf("jasa") !== -1 || lower.indexOf("kontraktor") !== -1 || lower.indexOf("tukang") !== -1) return "jasa";
-    if (lower.indexOf("sewa") !== -1 || lower.indexOf("rental") !== -1) return "sewa";
-    if (lower.indexOf("desain") !== -1 || lower.indexOf("interior") !== -1) return "desain";
-    if (lower.indexOf("material") !== -1 || lower.indexOf("bahan") !== -1) return "material";
-    if (lower.indexOf("produk") !== -1 || lower.indexOf("jual") !== -1) return "produk";
-
-    for (var m = 0; m < MATERIAL_WORDS.length; m++) {
-      if (rx(MATERIAL_WORDS[m]).test(lower)) return "material";
-    }
-
-    var hasSewaWord = false;
-    var matchedSewaWord = null;
-    for (var s = 0; s < SEWA_WORDS.length; s++) {
-      if (rx(SEWA_WORDS[s]).test(lower)) {
-        hasSewaWord = true;
-        matchedSewaWord = SEWA_WORDS[s];
-        break;
-      }
-    }
-
-    if (hasSewaWord) {
-      var hasProdukContext = /\b(harga|jual|beli|supplier|distributor|toko|shop|dijual|dibeli|unit|stok|stock|baru|bekas|second|import|ekspor|kredit|cicilan)\b/i.test(lower);
-      var hasSewaContext = /\b(sewa|rental|rent|harian|mingguan|bulanan|tahunan|per hari|per jam|per minggu|per bulan|operator|self drive|lepas kunci|include operator|tanpa operator)\b/i.test(lower);
-      var hasJasaContext = /\b(jasa|layanan|service|servis)\b/i.test(lower);
-
-      if (hasJasaContext) return "jasa";
-      if (hasProdukContext && !hasSewaContext) return "produk";
-      if (hasSewaContext) return "sewa";
-      return "sewa";
-    }
-
-    for (var p = 0; p < PRODUK_WORDS.length; p++) {
-      if (rx(PRODUK_WORDS[p]).test(lower)) return "produk";
-    }
-
-    for (var d = 0; d < DESAIN_WORDS.length; d++) {
-      if (rx(DESAIN_WORDS[d]).test(lower)) return "desain";
-    }
-
-    var hasJasaVerbSignal = /\b(jasa|pasang|borongan|tukang|bongkar|gali|urug|cor|bor|coring|renovasi|perbaikan|instalasi|service|servis|bangun|las|grouting|cutting|drilling|sandblasting|pancang|pemancangan|pengecoran|pengeboran)\b/i.test(lower);
-    var hasProdukTxSignal = /\b(harga|jual|beli|supplier|distributor|ready|stok|stock|unit|batang|lembar|keping)\b/i.test(lower);
-
-    if (hasJasaVerbSignal && !hasProdukTxSignal) {
-      var jasaNamesRL = ENTITY_BASE_NAMES.jasa || [];
-      for (var jnRL = 0; jnRL < jasaNamesRL.length; jnRL++) {
-        if (lower.indexOf(jasaNamesRL[jnRL]) !== -1) return "jasa";
-      }
-    }
-
-    var bestMatchRL = { entity: null, length: 0, name: null, priority: 99 };
-    for (var epRL = 0; epRL < ENTITY_PRIORITY.length; epRL++) {
-      var entRL = ENTITY_PRIORITY[epRL];
-      if (!ENTITY_BASE_NAMES[entRL]) continue;
-      var namesRL = ENTITY_BASE_NAMES[entRL];
-      for (var nRL = 0; nRL < namesRL.length; nRL++) {
-        var nameRL = namesRL[nRL];
-        if (lower.indexOf(nameRL) === -1) continue;
-        var isBetterRL = false;
-        if (nameRL.length > bestMatchRL.length) isBetterRL = true;
-        else if (nameRL.length === bestMatchRL.length && epRL < bestMatchRL.priority) isBetterRL = true;
-        if (isBetterRL) {
-          bestMatchRL = { entity: entRL, length: nameRL.length, name: nameRL, priority: epRL };
-        }
-      }
-    }
-
-    if (bestMatchRL.entity) {
-      var matchName = bestMatchRL.name;
-      var entitiesForBaseName = [];
-      for (var entScan in ENTITY_BASE_NAMES) {
-        if (!ENTITY_BASE_NAMES.hasOwnProperty(entScan)) continue;
-        var baseListScan = ENTITY_BASE_NAMES[entScan];
-        for (var bsScan = 0; bsScan < baseListScan.length; bsScan++) {
-          if (baseListScan[bsScan] === matchName) {
-            entitiesForBaseName.push(entScan);
-            break;
-          }
-        }
-      }
-
-      if (entitiesForBaseName.length >= 2) {
-        var hasProdukCtx = /\b(harga|jual|beli|supplier|distributor|ready|stok|stock|unit|batang|lembar|keping|ukuran|dimensi|spesifikasi|mutu|k\d+|fc|sni|grade|ton|kg|m3|per kubik|per batang|per lembar)\b/i.test(lower);
-        var hasJasaCtx = /\b(jasa|pasang|borongan|tukang|pemancangan|pengeboran|pancang|bor|pile|bongkar|gali|urug|cor|las|bending|cutting|coring|grouting|renovasi|perbaikan|instalasi|service|servis|bangun|pembuatan|pemasangan|pengerjaan|proyek)\b/i.test(lower);
-        var hasSewaCtx = /\b(sewa|rental|rent|harian|mingguan|bulanan|tahunan|operator|self drive|lepas kunci)\b/i.test(lower);
-        var hasDesainCtx = /\b(desain|gambar|render|visualisasi|3d|2d|animasi|walkthrough|konsep|layout)\b/i.test(lower);
-
-        if (hasDesainCtx && entitiesForBaseName.indexOf('desain') !== -1 && !hasJasaCtx && !hasProdukCtx) return "desain";
-        if (hasSewaCtx && entitiesForBaseName.indexOf('sewa') !== -1 && !hasProdukCtx) return "sewa";
-        if (hasJasaCtx && hasProdukCtx) return "jasa";
-        if (hasJasaCtx && entitiesForBaseName.indexOf('jasa') !== -1) return "jasa";
-        if (hasProdukCtx && entitiesForBaseName.indexOf('produk') !== -1) return "produk";
-
-        var priorityOrder = ["jasa","sewa","desain","produk","material","artikel"];
-        for (var po = 0; po < priorityOrder.length; po++) {
-          if (entitiesForBaseName.indexOf(priorityOrder[po]) !== -1) return priorityOrder[po];
-        }
-      }
-      return bestMatchRL.entity;
-    }
-    return null;
-  }
 
   function detectEntityType(userEntityType) {
     if (userEntityType && VALID_ENTITY_TYPES.indexOf(userEntityType) !== -1) return userEntityType;
