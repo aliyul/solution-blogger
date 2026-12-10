@@ -1350,7 +1350,6 @@ var LEVEL_OVERRIDES = {
   // ═══════════════════════════════════════════════════════
   // 5. UPGRADE: Sub-Variant ➔ Variant (Konsistensi)
   // ═══════════════════════════════════════════════════════
-  "gorong-gorong-beton-sesuai-kapasitas-air": "variant",
   "arti-saluran-beton": "variant",
   "kegunaan-saluran-beton": "variant",
   "pipa-beton-drainase": "variant",
@@ -1362,8 +1361,6 @@ var LEVEL_OVERRIDES = {
   // Dikoreksi dari MM/Variant menjadi Money Page
   "harga-buis-beton": "money-page", 
   "harga-u-ditch": "money-page",
-  "gorong-gorong-beton": "money-page",
-  "harga-gorong-gorong-beton": "money-page",
 
   // ─── VARIANTS (Level 7) ───
   // Dikoreksi dari Money Master menjadi Variant
@@ -1446,6 +1443,25 @@ var LEVEL_OVERRIDES = {
 "jual-box-culvert-balikpapan": "money-child",
 "jual-box-culvert-semarang": "money-child",
 "jual-box-culvert-jakarta": "money-child",
+
+// ═══════════════════════════════════════════════════════
+// CLUSTER: GORONG GORONG BETON (OVERRIDES)
+// ═══════════════════════════════════════════════════════
+"gorong-gorong-beton": "money-page", // Parent Utama
+"harga-gorong-gorong-beton": "money-page", // Pricing Hub
+
+// Variant (Ukuran & Aplikasi)
+"gorong-gorong-beton-sesuai-kapasitas-air": "variant",
+"gorong-gorong-beton-40x40-cm": "variant",
+"gorong-gorong-beton-50x50-cm": "variant",
+"gorong-gorong-beton-60x60-cm": "variant",
+"ukuran-gorong-gorong-beton-perumahan": "variant",
+"ukuran-gorong-gorong-beton-jalan": "variant",
+"gorong-gorong-beton-sesuai-kapasitas-air": "variant",
+"ukuran-standar-gorong-gorong-beton": "variant",
+"perbandingan-ukuran-gorong-gorong-beton": "variant",
+"ukuran-gorong-gorong-beton-per-meter": "variant",
+"ukuran-gorong-gorong-beton": "variant",
 
 // ═════════════════════════════════════════════════════════════════════
 // CLUSTER: PIPA BETON (FINAL OVERRIDE)
