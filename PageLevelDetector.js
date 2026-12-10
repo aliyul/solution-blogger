@@ -1327,23 +1327,6 @@ var LEVEL_OVERRIDES = {
   "harga-saluran-beton": "variant",
 
   // ═══════════════════════════════════════════════════════
-  // 3. DOWNGRADE: Money Page ➔ Variant (Box Culvert)
-  // ═══════════════════════════════════════════════════════
-  "box-culvert-80x80": "variant",
-  "harga-box-culvert-40x40": "variant",
-  "harga-box-culvert-50x50": "variant",
-  "harga-box-culvert-60x60": "variant",
-  "harga-box-culvert-80x80x100": "variant",
-  "harga-box-culvert-100x100x100": "variant",
-  "harga-box-culvert-150x150": "variant",
-  "harga-box-culvert-200x200": "variant",
-  "harga-box-culvert-300x300": "variant",
-  "kegunaan-box-culvert": "variant",
-  "box-culvert-dusaspun": "variant",
-  "harga-box-culvert-calvary": "variant",
-  "saluran-box-culvert": "variant",
-
-  // ═══════════════════════════════════════════════════════
   // 4. DOWNGRADE: Money Page ➔ Variant (U-Ditch & Lain)
   // ═══════════════════════════════════════════════════════
   "u-ditch-murah": "variant",
@@ -1402,14 +1385,76 @@ var LEVEL_OVERRIDES = {
   "ukuran-pipa-beton-200-mm": "variant",
   "ukuran-pipa-beton-300-mm": "variant",
   "ukuran-pipa-beton-400-mm": "variant",
-  "ukuran-box-culvert-precast": "variant",
   "ukuran-u-ditch-beton": "variant",
   "ukuran-cover-u-ditch": "variant",
   "ukuran-saluran-beton": "variant",
   // Kategori: Kelebihan/Kekurangan (Decision-making Variant)
   "kelebihan-saluran-beton": "variant",
   "kekurangan-saluran-beton": "variant",
-  "kelebihan-box-culvert": "variant",
+
+  // ═════════════════════════════════════════════════════════════════════
+// CLUSTER: BOX CULVERT (FINAL CLEAN & ORGANIZED)
+// ═════════════════════════════════════════════════════════════════════
+"box-culvert": "money-master",       // Parent Utama
+"harga-box-culvert": "money-page",   // Pricing Hub
+
+// ─── VARIANT: Informasi, Aplikasi & Umum ───
+"box-culvert-indonesia": "variant",
+"analisa-pemasangan-box-culvert": "variant",
+"arti-box-culvert": "variant",
+"kegunaan-box-culvert": "variant",
+"kelebihan-box-culvert": "variant",
+"kekurangan-box-culvert": "variant",
+"kekuatan-box-culvert": "variant",
+"box-culvert-sni": "variant",
+"box-culvert-jalan-umum": "variant",
+"box-culvert-irigasi": "variant",
+"box-culvert-jembatan": "variant",
+"u-drain-box-culvert": "variant",
+"gorong-gorong-box-culvert": "variant",
+"saluran-box-culvert": "variant",
+"jual-box-culvert": "variant",
+
+// ─── VARIANT: Ukuran & Spesifikasi (Tanpa kata 'harga') ───
+"ukuran-box-culvert-precast": "variant",
+"ukuran-box-culvert-dusaspun": "variant",
+"ukuran-box-culvert-calvary": "variant",
+"ukuran-box-culvert-100x100x100": "variant",
+"ukuran-box-culvert-100x100": "variant",
+"ukuran-box-culvert-60x60": "variant",
+"box-culvert-80x80": "variant",
+"box-culvert-1500x1500": "variant",
+"box-culvert-600-x-600": "variant",
+"box-culvert-300x300": "variant",
+"box-culvert-200x200": "variant",
+"box-culvert-50x50": "variant",
+"box-culvert-dusaspun": "variant",
+
+// ─── VARIANT: Harga Spesifik, Brand & Ukuran Berharga ───
+"harga-box-culvert-40x40": "variant",
+"harga-box-culvert-50x50": "variant",
+"harga-box-culvert-60x60": "variant",
+"harga-box-culvert-80x80x100": "variant",
+"harga-box-culvert-80x80x120": "variant",
+"harga-box-culvert-100-x-100": "variant",
+"harga-box-culvert-100x100x100": "variant",
+"harga-box-culvert-100x100x120": "variant",
+"harga-box-culvert-1200-x-1200": "variant",
+"harga-box-culvert-150x150": "variant",
+"harga-box-culvert-1500x1500": "variant",
+"harga-box-culvert-200x200": "variant",
+"harga-box-culvert-300x300": "variant",
+"harga-box-culvert-calvary": "variant",
+"harga-box-culvert-dusaspun": "variant",
+"harga-box-culvert-wika-beton": "variant",
+
+// ─── MONEY CHILD: Lokasi (Override Keamanan) ───
+"harga-box-culvert-purwakarta": "money-child",
+"jual-box-culvert-surabaya": "money-child",
+"jual-box-culvert-balikpapan": "money-child",
+"jual-box-culvert-semarang": "money-child",
+"jual-box-culvert-jakarta": "money-child",
+ 
   // ─── SUB-PILLAR TIPE 1 YANG ASLI (Tetap) ───
  // "perbandingan-produk-saluran-drainase": "sub-pillar-tipe-1"
        
