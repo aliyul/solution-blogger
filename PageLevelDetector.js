@@ -1297,7 +1297,6 @@ var LEVEL_OVERRIDES = {
        
   //CLUSTER DRAINASESALURANPRODUK
   // ═══════════════════════════════════════════════════════
-  "pipa-beton": "money-master",
   "saluran-beton": "money-master",
   "buis-beton": "money-master",
 
@@ -1365,10 +1364,6 @@ var LEVEL_OVERRIDES = {
   "harga-u-ditch": "money-page",
   "gorong-gorong-beton": "money-page",
   "harga-gorong-gorong-beton": "money-page",
-  "pipa-beton-precast": "money-page",
-  "pipa-beton-cor": "money-page",
-  "harga-pipa-beton": "money-page",
-  "harga-pipa-beton-precast": "money-page",
 
   // ─── VARIANTS (Level 7) ───
   // Dikoreksi dari Money Master menjadi Variant
@@ -1381,10 +1376,7 @@ var LEVEL_OVERRIDES = {
   "ukuran-buis-beton-diameter-80-cm": "variant",
   "ukuran-buis-beton-untuk-sumur": "variant",
   "ukuran-buis-beton-saluran-air": "variant",
-  "ukuran-pipa-beton-150-mm": "variant",
-  "ukuran-pipa-beton-200-mm": "variant",
-  "ukuran-pipa-beton-300-mm": "variant",
-  "ukuran-pipa-beton-400-mm": "variant",
+       
   "ukuran-u-ditch-beton": "variant",
   "ukuran-cover-u-ditch": "variant",
   "ukuran-saluran-beton": "variant",
@@ -1454,6 +1446,77 @@ var LEVEL_OVERRIDES = {
 "jual-box-culvert-balikpapan": "money-child",
 "jual-box-culvert-semarang": "money-child",
 "jual-box-culvert-jakarta": "money-child",
+
+// ═════════════════════════════════════════════════════════════════════
+// CLUSTER: PIPA BETON (FINAL OVERRIDE)
+// ═════════════════════════════════════════════════════════════════════
+
+// ─── MONEY MASTERS ───
+"pipa-beton": "money-master",
+
+// ─── MONEY PAGES ───
+"harga-pipa-beton": "money-page",
+"pipa-beton-scg": "money-page",           // 🆕 Brand Hub
+"pipa-beton-drainase": "money-page",      // 🆕 Application Hub (upgrade dari variant)
+
+// ─── VARIANT (Info & Spesifikasi) ───
+"pipa-beton-murah": "variant",
+"pipa-beton-terbaru": "variant",
+"pipa-beton-ukuran": "variant",
+"pipa-beton-diameter": "variant",
+"pipa-scg": "variant",
+"keunggulan-pipa-beton-scg": "variant",
+"perbandingan-pipa-scg-vs-lokal": "variant",
+"spesifikasi-pipa-scg": "variant",
+
+// ─── VARIANT (Ukuran Spesifik - WAJIB karena ada angka) ───
+"ukuran-pipa-beton-150-mm": "variant",
+"ukuran-pipa-beton-200-mm": "variant",
+"ukuran-pipa-beton-300-mm": "variant",
+"ukuran-pipa-beton-400-mm": "variant",
+"ukuran-pipa-beton-untuk-gorong-gorong": "variant",
+"ukuran-pipa-beton-vs-kapasitas-aliran": "variant",
+"ketebalan-dinding-pipa-beton": "variant",
+"ukuran-pipa-beton-untuk-drainase": "variant",
+"ukuran-pipa-beton-standar-sni": "variant",
+
+// ─── VARIANT (Harga) ───
+"harga-pipa-beton-precast": "variant",
+
+// ─── MONEY CHILD (Lokasi - Override Keamanan) ───
+"pipa-beton-jakarta": "money-child",
+"pipa-beton-bogor": "money-child",
+"pipa-beton-depok": "money-child",
+"pipa-beton-tangerang": "money-child",
+"pipa-beton-bekasi": "money-child",
+"pipa-beton-karawang": "money-child",
+
+"harga-pipa-beton-jakarta": "money-child",
+"harga-pipa-beton-bogor": "money-child",
+"harga-pipa-beton-depok": "money-child",
+"harga-pipa-beton-tangerang": "money-child",
+"harga-pipa-beton-bekasi": "money-child",
+"harga-pipa-beton-karawang": "money-child",
+"harga-pipa-beton-bandung": "money-child",
+"harga-pipa-beton-purwakarta": "money-child",
+"harga-pipa-beton-surabaya": "money-child",
+
+"pipa-beton-scg-jakarta": "money-child",
+"pipa-beton-scg-bogor": "money-child",
+"pipa-beton-scg-depok": "money-child",
+"pipa-beton-scg-tangerang": "money-child",
+"pipa-beton-scg-bekasi": "money-child",
+"pipa-beton-scg-karawang": "money-child",
+
+"pipa-beton-drainase-jakarta": "money-child",
+"pipa-beton-drainase-bogor": "money-child",
+"pipa-beton-drainase-depok": "money-child",
+"pipa-beton-drainase-tangerang": "money-child",
+"pipa-beton-drainase-bekasi": "money-child",
+"pipa-beton-drainase-karawang": "money-child",
+"pipa-beton-drainase-bandung": "money-child",
+"pipa-beton-drainase-surabaya": "money-child",
+       
  
   // ─── SUB-PILLAR TIPE 1 YANG ASLI (Tetap) ───
  // "perbandingan-produk-saluran-drainase": "sub-pillar-tipe-1"
