@@ -1297,7 +1297,6 @@ var LEVEL_OVERRIDES = {
        
   //CLUSTER DRAINASESALURANPRODUK
   // ═══════════════════════════════════════════════════════
-  "saluran-beton": "money-master",
   "buis-beton": "money-master",
 
   // ═══════════════════════════════════════════════════════
@@ -1323,7 +1322,6 @@ var LEVEL_OVERRIDES = {
   "buis-beton-gorong-gorong": "variant",
   "buis-beton-riol": "variant",
   "buis-beton-saluran": "variant",
-  "harga-saluran-beton": "variant",
 
   // ═══════════════════════════════════════════════════════
   // 4. DOWNGRADE: Money Page ➔ Variant (U-Ditch & Lain)
@@ -1350,8 +1348,6 @@ var LEVEL_OVERRIDES = {
   // ═══════════════════════════════════════════════════════
   // 5. UPGRADE: Sub-Variant ➔ Variant (Konsistensi)
   // ═══════════════════════════════════════════════════════
-  "arti-saluran-beton": "variant",
-  "kegunaan-saluran-beton": "variant",
   "pipa-beton-drainase": "variant",
   "harga-buis-beton-diameter-100-cm": "variant",
   "harga-buis-beton-diameter-150-cm": "variant",
@@ -1376,10 +1372,6 @@ var LEVEL_OVERRIDES = {
        
   "ukuran-u-ditch-beton": "variant",
   "ukuran-cover-u-ditch": "variant",
-  "ukuran-saluran-beton": "variant",
-  // Kategori: Kelebihan/Kekurangan (Decision-making Variant)
-  "kelebihan-saluran-beton": "variant",
-  "kekurangan-saluran-beton": "variant",
 
   // ═════════════════════════════════════════════════════════════════════
 // CLUSTER: BOX CULVERT (FINAL CLEAN & ORGANIZED)
@@ -1533,7 +1525,16 @@ var LEVEL_OVERRIDES = {
 "pipa-beton-drainase-bandung": "money-child",
 "pipa-beton-drainase-surabaya": "money-child",
        
- 
+"saluran-beton": "money-master",
+"harga-saluran-beton": "variant",
+"jual-saluran-beton": "variant",
+"ukuran-saluran-beton": "variant",
+"kelebihan-saluran-beton": "variant",
+"kekurangan-saluran-beton": "variant",
+"kekuatan-saluran-beton": "variant",
+"kegunaan-saluran-beton": "variant",
+"arti-saluran-beton": "variant",
+       
   // ─── SUB-PILLAR TIPE 1 YANG ASLI (Tetap) ───
  // "perbandingan-produk-saluran-drainase": "sub-pillar-tipe-1"
        
