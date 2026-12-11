@@ -2337,7 +2337,10 @@ var MATERIAL_WORDS = ['material','bahan','semen','mortar','pasir','batu','batu s
       // === Wallpaper ===
       "wallpaper dinding","wallpaper motif","wallpaper vinyl","wallpaper 3d",
       // === Wall panel ===
-      "wall panel","wallpanel","wall moulding","wall-moulding","wainscoting"
+      "wall panel","wallpanel","wall moulding","wall-moulding","wainscoting",
+       // 🆕 TAMBAHKAN BARIS INI (WAJIB agar Level Detection bekerja untuk entity PRODUK):
+    "pipa beton", "pipa beton scg", "pipa beton cor", "pipa beton precast", "pipa beton drainase",
+    "buis beton", "box culvert", "u ditch", "gorong gorong", "saluran beton" 
     ],
 
     material: [
