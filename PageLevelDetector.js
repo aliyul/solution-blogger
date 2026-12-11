@@ -2350,7 +2350,7 @@ var MATERIAL_WORDS = ['material','bahan','semen','mortar','pasir','batu','batu s
       "wall panel","wallpanel","wall moulding","wall-moulding","wainscoting",
        // 🆕 TAMBAHKAN BARIS INI (WAJIB agar Level Detection bekerja untuk entity PRODUK):
     "pipa beton", "pipa beton scg", "pipa beton cor", "pipa beton precast", "pipa beton drainase",
-    "buis beton", "box culvert", "u ditch", "gorong gorong", "saluran beton" 
+    "buis beton", "box culvert", "u ditch", "gorong gorong", "saluran beton",  "pipa beton gorong gorong", "pipa beton u ditch"
     ],
 
     material: [
