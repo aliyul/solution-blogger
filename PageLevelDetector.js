@@ -2253,7 +2253,12 @@ var LEVEL_OVERRIDES = {
     desain: ["desain","interior","eksterior","arsitektur","konsep","rencana","gambar kerja","denah","render","visualisasi","3d design","shop drawing"],
     sewa: ["sewa","rental","rent"],
     material: ["material","bahan","semen","mortar","pasir","batu","besi","baja","kayu","beton","keramik","granit","marmer","gypsum","plafon","paving","bata","batako","hebel","genteng","asbes","atap","baja ringan","galvalum","readymix","ready mix","batching plant","pipa","cat","kabel","paku","baut","kaca","aluminium","tembaga","kuningan","perunggu","titanium","bambu","rotan","spandek","alderon","bekisting","bondex","waterproofing","perancah","grc","hpl","acp","vinyl","wpc","upvc"],
-    produk: ["produk","jual","beli","supplier","distributor","toko","pintu","jendela","pagar","kanopi","railing","gerbang","wastafel","closet","kitchen set","wardrobe","precast","pracetak","pipa beton","pipa beton scg","pipa beton cor","pipa beton precast","pipa beton drainase","buis beton","box culvert","u ditch","gorong gorong","saluran beton"],
+    produk: ["produk","jual","beli","supplier","distributor","toko","pintu","jendela","pagar","kanopi","railing","gerbang","wastafel","closet","kitchen set","wardrobe","precast","pracetak","pipa beton","pipa beton scg","pipa beton cor","pipa beton precast","pipa beton drainase","buis beton","box culvert","u ditch","gorong gorong","saluran beton","pipa beton gorong gorong", "pipa beton u ditch",
+            // 🆕 TAMBAHAN v23.9.13: "pipa" + brand (tanpa kata "beton")
+         "pipa scg","pipa jayamix","pipa adhimix","pipa holcim","pipa wika",
+         "pipa dusaspun","pipa precon","pipa calvary","pipa asiacon","pipa duracon",
+         "buis beton","box culvert","u ditch","gorong gorong","saluran beton"
+   ],
     artikel: ["artikel","blog","tips","panduan","cara","tutorial","review","ulasan","berita","informasi","update"]
   };
 
@@ -2349,7 +2354,9 @@ var MATERIAL_WORDS = ['material','bahan','semen','mortar','pasir','batu','batu s
       // === Wall panel ===
       "wall panel","wallpanel","wall moulding","wall-moulding","wainscoting",
        // 🆕 TAMBAHKAN BARIS INI (WAJIB agar Level Detection bekerja untuk entity PRODUK):
-    "pipa scg", "perbandingan pipa scg vs lokal", "spesifikasi pipa scg", "pipa beton", "pipa beton scg", "pipa beton cor", "pipa beton precast", "pipa beton drainase",
+    "pipa scg", "pipa jayamix","pipa adhimix","pipa holcim","pipa wika",
+     "pipa dusaspun","pipa precon","pipa calvary","pipa asiacon","pipa duracon",
+          "pipa beton", "pipa beton scg", "pipa beton cor", "pipa beton precast", "pipa beton drainase",
     "buis beton", "box culvert", "u ditch", "gorong gorong", "saluran beton",  "pipa beton gorong gorong", "pipa beton u ditch"
     ],
 
@@ -4932,7 +4939,24 @@ function detectEntityTypeFromText(text) {
     log('🎯 [PATCH] Detect as PRODUK (pipa beton default)', 'ENTITY');
     return "produk";
   }
-  
+  // ═══════════════════════════════════════════════════════════
+// 🆕🆕 PATCH v23.9.13: "PIPA [BRAND]" = PRODUK (tanpa kata "beton")
+// ═══════════════════════════════════════════════════════════
+// Masalah: "pipa scg" lolos dari patch "pipa beton" karena tidak ada kata "beton",
+// lalu tertangkap trigger material "pipa" → return "material" ❌
+var pipaBrandList = ["scg","jayamix","adhimix","holcim","wika","dusaspun","precon","calvary","asiacon","duracon"];
+if (/\bpipa\b/i.test(lower)) {
+  for (var pb = 0; pb < pipaBrandList.length; pb++) {
+    if (rx("pipa " + pipaBrandList[pb]).test(lower)) {
+      // Kecuali konteks jasa/sewa eksplisit
+      if (!/\b(jasa|pasang|pemasangan|sewa|rental)\b/i.test(lower)) {
+        log('🎯 [PATCH v23.9.13] Detect as PRODUK (pipa + brand: ' + pipaBrandList[pb] + ')', 'ENTITY');
+        return "produk";
+      }
+    }
+  }
+}
+// ═══════════════════════════════════════════════════════════
   // PATCH v23.9.11: PRODUK SPECIFIC NAMES
   var produkSpecificNames = [
     "buis beton", "box culvert", "u ditch", "gorong gorong",
