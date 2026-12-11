@@ -1348,7 +1348,6 @@ var LEVEL_OVERRIDES = {
   // ═══════════════════════════════════════════════════════
   // 5. UPGRADE: Sub-Variant ➔ Variant (Konsistensi)
   // ═══════════════════════════════════════════════════════
-  "pipa-beton-drainase": "variant",
   "harga-buis-beton-diameter-100-cm": "variant",
   "harga-buis-beton-diameter-150-cm": "variant",
   "buis-beton-untuk-septic-tank": "variant",
@@ -1467,6 +1466,14 @@ var LEVEL_OVERRIDES = {
 "pipa-beton-scg": "money-page",           // 🆕 Brand Hub
 "pipa-beton-drainase": "money-page",      // 🆕 Application Hub (upgrade dari variant)
 
+// CLUSTER: PIPA BETON DRAINASE (Application Hub)
+"pipa-beton-drainase-bandara": "variant",       // Aplikasi sektor
+"pipa-beton-drainase-pertanian": "variant",     // Aplikasi sektor
+"pipa-beton-drainase-industri": "variant",      // Aplikasi sektor
+"pipa-beton-drainase-perumahan": "variant",     // Aplikasi sektor
+"pipa-beton-drainase-jalan-raya": "variant",    // Aplikasi sektor
+"pipa-beton-gorong-gorong": "variant",          // Fungsi spesifik
+"pipa-beton-saluran-air": "variant",            // Fungsi spesifik
 // ─── VARIANT (Info & Spesifikasi) ───
 "pipa-beton-murah": "variant",
 "pipa-beton-terbaru": "variant",
