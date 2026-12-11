@@ -1463,6 +1463,8 @@ var LEVEL_OVERRIDES = {
 
 // ─── MONEY PAGES ───
 "harga-pipa-beton": "money-page",
+"pipa-beton-precast": "money-page",
+"pipa-beton-cor": "money-page",
 "pipa-beton-scg": "money-page",           // 🆕 Brand Hub
 "pipa-beton-drainase": "money-page",      // 🆕 Application Hub (upgrade dari variant)
 
