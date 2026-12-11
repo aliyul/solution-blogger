@@ -4878,7 +4878,26 @@ function detectEntityTypeFromText(text) {
       return "material";
     }
   }
-  
+
+ // ═══════════════════════════════════════════════════════════
+  // 🆕🆕 PATCH: LOGIKA KHUSUS PIPA BETON (BARU v23.9.12)
+  // ═══════════════════════════════════════════════════════════
+  // "pipa beton" = PRODUK SPESIFIK, bukan material mentah
+  if (/\bpipa beton\b/i.test(lower)) {
+    // Cek apakah ada konteks "jual" atau brand spesifik
+    if (/\b(jual|beli|supplier|distributor|toko|shop|scg|precast|cor|drainase|gorong|gorong-gorong)\b/i.test(lower)) {
+      log('🎯 [PATCH] Detect as PRODUK (pipa beton dengan konteks produk)', 'ENTITY');
+      return "produk";
+    }
+    // Jika ada kata "harga" → tetap produk (pricing hub)
+    if (/\b(harga|biaya|tarif|estimasi)\b/i.test(lower)) {
+      log('🎯 [PATCH] Detect as PRODUK (pipa beton dengan konteks harga)', 'ENTITY');
+      return "produk";
+    }
+    // Default: produk (karena "pipa beton" = nama produk)
+    log('🎯 [PATCH] Detect as PRODUK (pipa beton default)', 'ENTITY');
+    return "produk";
+  }
   // ═══════════════════════════════════════════════════════════
   // LOGIKA ASLI (TETAP DIPERTAHANKAN)
   // ═══════════════════════════════════════════════════════════
