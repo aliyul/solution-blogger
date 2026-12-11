@@ -1489,6 +1489,7 @@ var LEVEL_OVERRIDES = {
 "ukuran-pipa-beton-standar-sni": "variant",
 
 // ─── VARIANT (Harga) ───
+"harga-pipa-beton-scg": "variant",
 "harga-pipa-beton-precast": "variant",
 
 // ─── MONEY CHILD (Lokasi - Override Keamanan) ───
