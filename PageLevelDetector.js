@@ -1324,28 +1324,6 @@ var LEVEL_OVERRIDES = {
   "buis-beton-saluran": "variant",
 
   // ═══════════════════════════════════════════════════════
-  // 4. DOWNGRADE: Money Page ➔ Variant (U-Ditch & Lain)
-  // ═══════════════════════════════════════════════════════
-  "u-ditch-murah": "variant",
-  "harga-u-ditch-dusaspun": "variant",
-  "harga-u-ditch-duracon": "variant",
-  "harga-u-ditch-precon": "variant",
-  "harga-u-ditch-asiacon": "variant",
-  "fungsi-u-ditch": "variant",
-  "u-ditch-precast": "variant",
-  "u-ditch-dusaspun": "variant",
-  "u-ditch-scg": "variant",
-  "u-ditch-40x40x120": "variant",
-  "u-ditch-60x60": "variant",
-  "u-ditch-80x80": "variant",
-  "u-ditch-90x90": "variant",
-  "u-ditch-70x70": "variant",
-  "harga-u-ditch-k350": "variant",
-  "harga-cover-tutup-u-ditch": "variant",
-  "jual-tutup-u-ditch": "variant",
-  "biaya-pemasangan-u-ditch": "variant",
-
-  // ═══════════════════════════════════════════════════════
   // 5. UPGRADE: Sub-Variant ➔ Variant (Konsistensi)
   // ═══════════════════════════════════════════════════════
   "harga-buis-beton-diameter-100-cm": "variant",
@@ -1355,7 +1333,6 @@ var LEVEL_OVERRIDES = {
  // ─── MONEY PAGES (Level 5) ───
   // Dikoreksi dari MM/Variant menjadi Money Page
   "harga-buis-beton": "money-page", 
-  "harga-u-ditch": "money-page",
 
   // ─── VARIANT (Info, Tipe, Aplikasi, Ukuran) ───
 "buis-beton-scg": "variant",
@@ -1416,17 +1393,152 @@ var LEVEL_OVERRIDES = {
   // ─── VARIANTS (Level 7) ───
   // Dikoreksi dari Money Master menjadi Variant
   "buis-beton-u": "variant",
-  "harga-u-ditch-40-x-60": "variant",
-  "harga-u-ditch-40-x-40": "variant",
 // ─── UPGRADE: Dari Sub-Pillar menjadi VARIANT ───
   // Kategori: Ukuran & Aplikasi Spesifik
   "ukuran-buis-beton-diameter-100-cm": "variant",
   "ukuran-buis-beton-diameter-80-cm": "variant",
   "ukuran-buis-beton-untuk-sumur": "variant",
   "ukuran-buis-beton-saluran-air": "variant",
-       
+
+// ═════════════════════════════════════════════════════════════════════
+// CLUSTER: U DITCH (FINAL CLEAN & ORGANIZED)
+// ═════════════════════════════════════════════════════════════════════
+  "harga-u-ditch": "money-page",
+
+  // ═══════════════════════════════════════════════════════
+  // 4. DOWNGRADE:Variant (U-Ditch & Lain)
+  // ═══════════════════════════════════════════════════════
+   "harga-u-ditch-40-x-60": "variant",
+  "harga-u-ditch-40-x-40": "variant",
+  "u-ditch-murah": "variant",
+  "harga-u-ditch-dusaspun": "variant",
+  "harga-u-ditch-duracon": "variant",
+  "harga-u-ditch-precon": "variant",
+  "harga-u-ditch-asiacon": "variant",
+  "fungsi-u-ditch": "variant",
+  "u-ditch-precast": "variant",
+  "u-ditch-dusaspun": "variant",
+  "u-ditch-scg": "variant",
+  "u-ditch-40x40x120": "variant",
+  "u-ditch-60x60": "variant",
+  "u-ditch-80x80": "variant",
+  "u-ditch-90x90": "variant",
+  "u-ditch-70x70": "variant",
+  "harga-u-ditch-k350": "variant",
+  "harga-cover-tutup-u-ditch": "variant",
+  "jual-tutup-u-ditch": "variant",
+  "biaya-pemasangan-u-ditch": "variant",
   "ukuran-u-ditch-beton": "variant",
   "ukuran-cover-u-ditch": "variant",
+
+  // ─── VARIANT: Brand ───
+"u-ditch-scg": "variant",
+"u-ditch-bep": "variant",
+"u-ditch-precon": "variant",
+"u-ditch-megacon": "variant",
+"u-ditch-calvary": "variant",
+"u-ditch-varia-usaha-beton": "variant",
+
+// ─── VARIANT: Aplikasi & Fungsi ───
+"gorong-gorong-u-ditch": "variant",
+"saluran-u-ditch-jalan": "variant",
+"saluran-u-ditch-type-ds-1": "variant",
+"fungsi-u-ditch": "variant",
+
+// ─── VARIANT: Ukuran ───
+"u-ditch-120": "variant",
+"u-ditch-60x70": "variant",
+"u-ditch-50-x-60": "variant",
+"u-ditch-40-x-50": "variant",
+"u-ditch-40-x-40": "variant",
+"u-ditch-40-x-60": "variant",
+"u-ditch-30x40x120": "variant",
+"ukuran-u-ditch-80x80": "variant",
+
+// ─── VARIANT: Type DS ───
+"u-ditch-type-ds-2": "variant",
+"ukuran-u-ditch-type-ds-4": "variant",
+"ukuran-u-ditch-type-ds-2": "variant",
+"ukuran-u-ditch-type-ds-1": "variant",
+"ukuran-u-ditch-type-ds-3": "variant",
+
+// ─── VARIANT: Info Tutup/Cover ───
+"cetakan-tutup-u-ditch": "variant",
+"berat-cover-u-ditch": "variant",
+
+// ─── VARIANT: Modifier ───
+"u-ditch-murah": "variant",
+"jual-u-ditch-bekas": "variant",
+
+// ─── VARIANT: Harga Ukuran ───
+"harga-u-ditch-60x80x120": "variant",
+"harga-u-ditch-40x40x120": "variant",
+"harga-u-ditch-40-x-40-x-120": "variant",
+"harga-u-ditch-400-x-600": "variant",
+"harga-u-ditch-50-x-50": "variant",
+"harga-u-ditch-60-x-80": "variant",
+"harga-u-ditch-60x60": "variant",
+"harga-u-ditch-60-x-60": "variant",
+"harga-u-ditch-ukuran-30": "variant",
+"harga-u-ditch-30-x-30": "variant",
+"harga-u-ditch-100x100x120": "variant",
+"harga-u-ditch-30-cm": "variant",
+
+// ─── VARIANT: Harga Mutu ───
+"harga-u-ditch-k450": "variant",
+"harga-u-ditch-k250": "variant",
+"harga-u-ditch-k400": "variant",
+"harga-u-ditch-k300": "variant",
+
+// ─── VARIANT: Harga Brand ───
+"harga-u-ditch-scg": "variant",
+"harga-u-ditch-calvary": "variant",
+"daftar-harga-u-ditch-calvary": "variant",
+"harga-saluran-u-ditch-dusaspun": "variant",
+"daftar-harga-u-ditch-boral": "variant",
+"harga-u-ditch-megacon": "variant",
+"harga-u-ditch-inticon": "variant",
+
+// ─── VARIANT: Harga Umum ───
+"harga-u-ditch-beton": "variant",
+"harga-u-ditch-terbaru": "variant",
+"harga-u-ditch-precast": "variant",
+"harga-beton-precast-u-ditch": "variant",
+"harga-saluran-u-ditch": "variant",
+"daftar-harga-u-ditch-beton": "variant",
+"harga-u-ditch-kecil": "variant",
+"harga-u-ditch-murah": "variant",
+
+// ─── VARIANT: Harga Tutup/Cover ───
+"harga-u-ditch-dan-tutup": "variant",
+"harga-tutup-saluran-u-ditch": "variant",
+"harga-cover-tutup-u-ditch-calvary": "variant",
+"harga-cover-u-ditch-dusaspun": "variant",
+"harga-tutup-u-ditch-40x40x120": "variant",
+"harga-tutup-u-ditch-30-x-30": "variant",
+
+// ─── MONEY CHILD: Lokasi Jual ───
+"jual-u-ditch-banjarmasin": "money-child",
+"jual-u-ditch-bandung": "money-child",
+"jual-u-ditch-depok": "money-child",
+"jual-u-ditch-cikarang": "money-child",
+"jual-u-ditch-bekasi": "money-child",
+
+// ─── MONEY CHILD: Lokasi Produk ───
+"u-ditch-semarang": "money-child",
+"u-ditch-pasuruan": "money-child",
+"u-ditch-jogja": "money-child",
+
+// ─── MONEY CHILD: Lokasi Cover ───
+"cover-u-ditch-surabaya": "money-child",
+
+// ─── MONEY CHILD: Lokasi Harga ───
+"harga-u-ditch-cilegon": "money-child",
+"harga-u-ditch-jogja": "money-child",
+"harga-u-ditch-jawa-tengah": "money-child",
+"harga-u-ditch-precast-jakarta": "money-child",
+       
+       
 
   // ═════════════════════════════════════════════════════════════════════
 // CLUSTER: BOX CULVERT (FINAL CLEAN & ORGANIZED)
