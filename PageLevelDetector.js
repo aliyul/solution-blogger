@@ -1546,6 +1546,24 @@ var LEVEL_OVERRIDES = {
 "box-culvert": "money-master",       // Parent Utama
 "harga-box-culvert": "money-page",   // Pricing Hub
 
+// CLUSTER: BOX CULVERT (TAMBAHAN)
+"aplikasi-box-culvert": "variant",
+"box-culvert-100-x-100": "variant", // WAJIB override agar tidak jadi sub-variant
+
+// Lokasi (Otomatis MC oleh PLD, tapi aman untuk di-override)
+"box-culvert-jakarta": "money-child",
+"box-culvert-bogor": "money-child",
+"box-culvert-depok": "money-child",
+"box-culvert-tangerang": "money-child",
+"box-culvert-bekasi": "money-child",
+"box-culvert-bandung": "money-child",
+"box-culvert-majalengka": "money-child",
+"box-culvert-jogja": "money-child",
+"box-culvert-jawatimur": "money-child",
+"box-culvert-surabaya": "money-child",
+"jual-box-culvert-cirebon": "money-child",
+"jual-box-culvert-tasikmalaya": "money-child",
+       
 // ─── VARIANT: Informasi, Aplikasi & Umum ───
 "box-culvert-indonesia": "variant",
 "analisa-pemasangan-box-culvert": "variant",
