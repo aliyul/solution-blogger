@@ -120,7 +120,7 @@
 
     CONTACT_POINT: {
       "@type": "ContactPoint",
-      "telephone": "+6281299842508",
+      "telephone": "+628212586060",
       "contactType": "customer service",
       "areaServed": "ID",
       "availableLanguage": ["id"]
@@ -1641,7 +1641,7 @@
            "@id": CONFIG.LOCALBUSINESS_ID,
            "name": "Beton Jaya Readymix",
            "url": "https://www.betonjayareadymix.com",
-           "telephone": "+6281299842508",
+           "telephone": "+628212586060",
            "description": "Beton Jaya Readymix — penyedia layanan beton dan konstruksi di Jabodetabek, Karawang, Serang, Cilegon, dan Surabaya.",
            "priceRange": "Rp",
            "address": { "@type": "PostalAddress", "addressLocality": "Bogor", "addressRegion": "Jawa Barat", "addressCountry": "ID" },
