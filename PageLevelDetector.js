@@ -1687,6 +1687,7 @@ var LEVEL_OVERRIDES = {
 "harga-pipa-beton-dusaspun": "variant",
 "harga-pipa-beton-arthamas": "variant",
 "harga-pipa-beton-anicon": "variant",
+"harga-pipa-beton-scg": "variant",
 "harga-pipa-beton-precast": "variant",
 
 // ─── MONEY CHILD (Lokasi - Override Keamanan) ───
