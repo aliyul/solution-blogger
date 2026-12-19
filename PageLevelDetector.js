@@ -162,6 +162,40 @@ PATCH: SEO DIMENSION (Compound-aware + Location-parallel)
 // ═══════════════════════════════════════════════════════════════
 var LEVEL_OVERRIDES = {
   // ═══════════════════════════════════════════════════════
+// CLUSTER: JASA TIANG PANCANG (REVISI STRUKTUR)
+// ═══════════════════════════════════════════════════════
+
+// ─── MONEY MASTER (Kategori Induk) ───
+"jasa-tiang-pancang": "money-master",        // ✅ BARU: Kategori induk
+
+// ─── MONEY PAGE (Service Hub) ───
+"jasa-pancang": "money-page",                // ✅ REVISI: dari money-master → money-page
+"jasa-jacking-pile": "money-page",           // ✅ TETAP: MP karena metode khusus
+
+// ─── VARIANT (Tipe, Material, Metode, Modifier) ───
+"jasa-pondasi-tiang-pancang": "variant",     // ✅ REVISI: dari MP → variant (sinonim)
+"jasa-pondasi-tiang-pancang-murah": "variant",
+"jasa-pemancangan-tiang-pancang-baja": "variant",
+"jasa-pemancangan-tiang-pancang-beton": "variant",
+"jasa-pancang-spun-pile": "variant",
+"jasa-pancang-mini-pile": "variant",
+"jasa-pancang-drop-hammer": "variant",
+"jasa-pancang-hidrolik": "variant",
+
+// ─── VARIANT SPESIFIK (Sudah ada di PLD) ───
+"jasa-pancang-spun-pile-gedung-bertingkat": "variant",
+"jasa-pancang-spun-pile-jembatan": "variant",
+"jasa-pancang-spun-pile-gudang-pabrik": "variant",
+"jasa-pancang-mini-pile-rumah-2-lantai": "variant",
+"jasa-pancang-mini-pile-rumah-3-lantai": "variant",
+"jasa-pancang-mini-pile-renovasi-bangunan": "variant",
+"harga-jasa-pemancangan-spun-pile-per-titik": "variant",
+"harga-jasa-pemancangan-mini-pile-per-titik": "variant",
+
+// ─── MONEY CHILD (Lokasi - jika ada) ───
+// "jasa-pancang-jakarta": "money-child",
+// "jasa-pancang-bogor": "money-child",
+  // ═══════════════════════════════════════════════════════
   // CLUSTER: PRODUK INTERIOR (PILLAR)
   // ═══════════════════════════════════════════════════════
   "produk-interior": "pillar",  // ✅ PAKSA SEBAGAI PILLAR
