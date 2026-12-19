@@ -168,17 +168,18 @@ var LEVEL_OVERRIDES = {
 // ─── MONEY MASTER (Kategori Induk) ───
 "jasa-tiang-pancang": "money-master",        // ✅ BARU: Kategori induk
 
-// ─── MONEY PAGE (Service Hub) ───
-"jasa-pancang": "money-page",                // ✅ REVISI: dari money-master → money-page
-"jasa-jacking-pile": "money-page",           // ✅ TETAP: MP karena metode khusus
+// Money Pages (Saudara / Sejajar)
+"jasa-pancang": "money-page",               // Hub Umum
+"jasa-pancang-spun-pile": "money-page",     // Hub Spun Pile
+"jasa-pancang-mini-pile": "money-page",     // Hub Mini Pile
+"jasa-jacking-pile": "money-page",          // Hub Jacking Pile
+
 
 // ─── VARIANT (Tipe, Material, Metode, Modifier) ───
 "jasa-pondasi-tiang-pancang": "variant",     // ✅ REVISI: dari MP → variant (sinonim)
 "jasa-pondasi-tiang-pancang-murah": "variant",
 "jasa-pemancangan-tiang-pancang-baja": "variant",
 "jasa-pemancangan-tiang-pancang-beton": "variant",
-"jasa-pancang-spun-pile": "variant",
-"jasa-pancang-mini-pile": "variant",
 "jasa-pancang-drop-hammer": "variant",
 "jasa-pancang-hidrolik": "variant",
 
