@@ -239,6 +239,7 @@ var LEVEL_OVERRIDES = {
 // CLUSTER: JASA BOR SUMUR (Konsolidasi)
 // ═══════════════════════════════════════════════════════
 "jasa-bor-sumur": "money-page",
+"harga-jasa-bor-sumur": "money-page",
 // Variant Metode
 "tukang-sumur-bor-manual": "variant",
 "tukang-sumur-bor-mesin": "variant",
@@ -303,7 +304,7 @@ var LEVEL_OVERRIDES = {
 // ═══════════════════════════════════════════════════════
 // CLUSTER: JASA BOR LAINNYA
 // ═══════════════════════════════════════════════════════
-"jasa-bor-horizontal": "money-master",
+"jasa-bor-horizontal": "money-page",
 "jasa-bor-beton": "money-page",
 "jasa-bor-tanah": "money-page",
 "jasa-bor-beton-bertulang": "variant",
