@@ -161,6 +161,165 @@ PATCH: SEO DIMENSION (Compound-aware + Location-parallel)
 // 🆕 LEVEL_OVERRIDES — SINKRONISASI FINAL DENGAN URL MAPPING
 // ═══════════════════════════════════════════════════════════════
 var LEVEL_OVERRIDES = {
+// ═════════════════════════════════════════════════════════════════════
+// CLUSTER: JASA BORE PILE
+// ═════════════════════════════════════════════════════════════════════
+"jasa-bore-pile": "money-master",
+"harga-jasa-bore-pile": "money-page",
+
+// Variant Jasa
+"jasa-bore-pile-mini": "variant",
+"jasa-bore-pile-hidrolik": "variant",
+"jasa-bore-pile-manual": "variant",
+"jasa-bore-pile-rumah": "variant",
+"jasa-bore-pile-gedung": "variant",
+"jasa-bore-pile-industri": "variant",
+"jasa-bore-pile-murah": "variant",
+"jasa-borongan-bore-pile": "variant",
+"jasa-bore-pile-30cm": "variant",
+"jasa-bore-pile-50cm": "variant",
+"jasa-bore-pile-per-meter": "variant",
+
+// Variant Harga
+"harga-jasa-bore-pile-30cm": "variant",
+"harga-jasa-bore-pile-50cm": "variant",
+"harga-jasa-bore-pile-per-meter": "variant",
+"harga-jasa-bore-pile-per-titik": "variant",
+"harga-jasa-bore-pile-hidrolik": "variant",
+"harga-jasa-bore-pile-manual": "variant",
+"harga-jasa-bore-pile-rumah": "variant",
+"harga-jasa-bore-pile-gedung": "variant",
+"harga-jasa-bore-pile-industri": "variant",
+"harga-jasa-bore-pile-murah": "variant",
+"harga-jasa-borongan-bore-pile": "variant",
+
+// ═════════════════════════════════════════════════════════════════════
+// CLUSTER: JASA STRAUSS PILE
+// ═════════════════════════════════════════════════════════════════════
+"jasa-strauss-pile": "money-master",
+"harga-jasa-strauss-pile": "money-page",
+
+// Variant Jasa
+"jasa-strauss-pile-manual": "variant",
+"jasa-strauss-pile-hidrolik": "variant",
+"jasa-strauss-pile-rumahan": "variant",
+"jasa-strauss-pile-komersial": "variant",
+"jasa-strauss-pile-industri": "variant",
+"jasa-strauss-pile-30cm": "variant",
+"jasa-strauss-pile-40cm": "variant",
+"jasa-borongan-strauss-pile": "variant",
+
+// Variant Harga
+"harga-jasa-strauss-pile-manual": "variant",
+"harga-jasa-strauss-pile-hidrolik": "variant",
+"harga-jasa-strauss-pile-rumahan": "variant",
+"harga-jasa-strauss-pile-komersial": "variant",
+"harga-jasa-strauss-pile-industri": "variant",
+"harga-jasa-strauss-pile-30cm": "variant",
+"harga-jasa-strauss-pile-40cm": "variant",
+"harga-jasa-borongan-strauss-pile": "variant",
+
+// ═════════════════════════════════════════════════════════════════════
+// CLUSTER: JASA BOR / SUMUR BOR
+// ═════════════════════════════════════════════════════════════════════
+"jasa-bor": "money-master",
+
+// Variant Sumur Bor
+"tukang-sumur-bor-dalam": "variant",
+"tukang-sumur-bor-dangkal": "variant",
+"tukang-sumur-bor-artesis": "variant",
+"tukang-sumur-bor-manual": "variant",
+"tukang-sumur-bor-mesin": "variant",
+"tukang-sumur-bor-jet-pump": "variant",
+"tukang-sumur-bor-rumahan": "variant",
+"tukang-sumur-bor-komersial": "variant",
+"tukang-sumur-bor-borongan": "variant",
+
+// ═══════════════════════════════════════════════════════
+// CLUSTER: JASA BOR SUMUR (Konsolidasi)
+// ═══════════════════════════════════════════════════════
+"jasa-bor-sumur": "money-page",
+// Variant Metode
+"tukang-sumur-bor-manual": "variant",
+"tukang-sumur-bor-mesin": "variant",
+"tukang-sumur-bor-hidrolik": "variant",
+"tukang-sumur-bor-auger": "variant",
+"tukang-sumur-bor-rotary": "variant",
+"tukang-sumur-bor-jet-pump": "variant",
+// Variant Kedalaman
+"tukang-sumur-bor-dalam": "variant",
+"tukang-sumur-bor-dangkal": "variant",
+"jasa-bor-sumur-dalam": "variant",
+"jasa-bor-sumur-dangkal": "variant",
+"tukang-sumur-bor-artesis": "variant",
+// Variant Aplikasi
+"tukang-sumur-bor-rumahan": "variant",
+"tukang-sumur-bor-perumahan": "variant",
+"tukang-sumur-bor-komersial": "variant",
+"tukang-sumur-bor-industri": "variant",
+"tukang-sumur-bor-proyek": "variant",
+"jasa-bor-sumur-proyek": "variant",
+// Variant Skala
+"tukang-sumur-bor-borongan": "variant",
+"jasa-bor-sumur-borongan": "variant",
+"jasa-bor-sumur-murah": "variant",
+// Variant Info
+"faktor-penentu-biaya-jasa-bor-sumur": "variant",
+"spesifikasi-jasa-sumur-bor": "variant",
+"mutu-jasa-sumur-bor": "variant",
+
+// ═══════════════════════════════════════════════════════
+// CLUSTER: JASA CORING
+// ═══════════════════════════════════════════════════════
+// ═════════════════════════════════════════════════════════════════════
+// CLUSTER: JASA CORING
+// ═════════════════════════════════════════════════════════════════════
+"jasa-coring": "money-master",                       // MM INFORMASI
+"harga-jasa-coring": "money-page",                   // MP HARGA (jika ada)
+
+// ─── VARIANT (Jasa Coring) ───
+"jasa-coring-beton": "variant",
+"jasa-coring-dinding": "variant",
+"jasa-coring-lantai": "variant",
+"jasa-coring-plat": "variant",
+"jasa-coring-kolom": "variant",
+"jasa-coring-pondasi": "variant",
+"jasa-coring-balok": "variant",
+"jasa-coring-sloof": "variant",
+"jasa-coring-tembok": "variant",
+"jasa-coring-atap": "variant",
+"jasa-coring-plafon": "variant",
+"jasa-coring-tangga": "variant",
+"jasa-coring-jalan": "variant",
+"jasa-coring-aspal": "variant",
+"pengeboran-beton-instalasi-pipa": "variant",
+"jasa-coring-manual": "variant",
+"jasa-coring-hidrolik": "variant",
+"jasa-coring-per-titik": "variant",
+"jasa-coring-per-meter": "variant",
+"spesifikasi-jasa-coring-beton": "variant",
+"ukuran-jasa-coring-beton": "variant",
+
+// ═══════════════════════════════════════════════════════
+// CLUSTER: JASA BOR LAINNYA
+// ═══════════════════════════════════════════════════════
+"jasa-bor-horizontal": "money-master",
+"jasa-bor-beton": "money-page",
+"jasa-bor-tanah": "money-page",
+"jasa-bor-beton-bertulang": "variant",
+"spesifikasi-jasa-bor-beton": "variant",
+"ukuran-jasa-bor-beton": "variant",
+"jasa-bor-dinding": "variant",
+"jasa-bor-aspal": "variant",
+"jasa-bor-lantai": "variant",
+"jasa-bor-besi": "variant",
+"jasa-bor-batu": "variant",
+"jasa-bor-atap": "variant",
+"jasa-bor-keramik": "variant",
+"jasa-bor-granit": "variant",
+"jasa-bor-marmer": "variant",
+"jasa-bor-kering": "variant",
+       
   // ═══════════════════════════════════════════════════════
 // CLUSTER: JASA TIANG PANCANG (REVISI STRUKTUR)
 // ═══════════════════════════════════════════════════════
