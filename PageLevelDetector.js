@@ -277,9 +277,9 @@ var LEVEL_OVERRIDES = {
 // ═════════════════════════════════════════════════════════════════════
 "jasa-coring": "money-master",                       // MM INFORMASI
 "harga-jasa-coring": "money-page",                   // MP HARGA (jika ada)
-
+"jasa-coring-beton": "money-page",
+"harga-jasa-coring-beton": "money-page",
 // ─── VARIANT (Jasa Coring) ───
-"jasa-coring-beton": "variant",
 "jasa-coring-dinding": "variant",
 "jasa-coring-lantai": "variant",
 "jasa-coring-plat": "variant",
