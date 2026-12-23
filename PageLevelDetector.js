@@ -320,14 +320,34 @@ var LEVEL_OVERRIDES = {
 "jasa-bor-granit": "variant",
 "jasa-bor-marmer": "variant",
 "jasa-bor-kering": "variant",
-       
+
+// CLUSTER: JASA PONDASI
+"jasa-pondasi": "money-master",
+
+// Money Pages
+"jasa-borongan-pondasi": "money-page",
+"jasa-persiapan-pondasi": "money-page",
+"jasa-pondasi-cakar-ayam": "money-page",
+"jasa-sheet-pile": "money-page",
+
+// Variants (Jenis Dangkal & Spesifikasi)
+"jasa-pondasi-cakar-ayam-per-meter": "variant",
+"jasa-pondasi-tapak": "variant",
+"jasa-pondasi-sumuran": "variant",
+"jasa-pondasi-tapak-per-meter": "variant",
+"jasa-pondasi-sumuran-per-meter": "variant",
+// Variants di bawah MP "Jasa Persiapan Pondasi"
+"jasa-pemadatan-pondasi": "variant",
+"jasa-uji-kepadatan-tanah-pondasi": "variant",
+"jasa-cut-and-fill-pondasi": "variant",
+"jasa-leveling-tanah-proyek": "variant",
+"jasa-pembersihan-lahan-konstruksi": "variant",
   // ═══════════════════════════════════════════════════════
 // CLUSTER: JASA TIANG PANCANG (REVISI STRUKTUR)
 // ═══════════════════════════════════════════════════════
 
 // ─── MONEY MASTER (Kategori Induk) ───
-"jasa-tiang-pancang": "money-master",        // ✅ BARU: Kategori induk
-
+"jasa-tiang-pancang": "money-master",
 // Money Pages (Saudara / Sejajar)
 "jasa-pancang": "money-page",               // Hub Umum
 "jasa-pancang-spun-pile": "money-page",     // Hub Spun Pile
