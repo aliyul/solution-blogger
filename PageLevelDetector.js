@@ -179,7 +179,7 @@ var LEVEL_OVERRIDES = {
 "jasa-bore-pile-30cm": "variant",
 "jasa-bore-pile-50cm": "variant",
 "jasa-bore-pile-per-meter": "variant",
-
+"jasa-bore-pile-per-titik": "variant",
 // Variant Harga
 "harga-jasa-bore-pile-30cm": "variant",
 "harga-jasa-bore-pile-50cm": "variant",
