@@ -300,6 +300,7 @@ var LEVEL_OVERRIDES = {
 "jasa-coring-per-meter": "variant",
 "spesifikasi-jasa-coring-beton": "variant",
 "ukuran-jasa-coring-beton": "variant",
+"jasa-bor-beton-saluran-kabel": "variant",
 
 // ═══════════════════════════════════════════════════════
 // CLUSTER: JASA BOR LAINNYA
