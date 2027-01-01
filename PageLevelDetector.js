@@ -2018,8 +2018,17 @@ var LEVEL_OVERRIDES = {
   "jasa-pemancangan-tiang-pancang-beton-30cm": "variant",
   "jasa-pemancangan-tiang-pancang-beton-40cm": "variant",
    // ─── VARIANT SPESIFIK YANG ANDA SEBUTKAN (Mencegah deteksi yang tidak konsisten) ───
+// Variants Jasa Jacking Pile
   "jasa-jacking-pile-basement": "variant",
   "jasa-jacking-pile-dekat-bangunan-eksisting": "variant",
+"jasa-jacking-pile-30x30": "variant",
+"jasa-jacking-pile-40x40": "variant",
+"jasa-jacking-pile-rumah": "variant",
+"jasa-jacking-pile-ruko": "variant",
+"jasa-jacking-pile-gedung": "variant",
+"jasa-jacking-pile-tanpa-getaran": "variant",
+"jasa-jacking-pile-per-titik": "variant",
+"jasa-jacking-pile-murah": "variant",
 
        
   "jasa-saluran-air-hujan": "money-page",   // was variant
