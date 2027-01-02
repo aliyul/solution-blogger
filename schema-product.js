@@ -3,7 +3,7 @@
    ✅ SINKRON dengan AED v17.5.6
    ✅ SINKRON dengan HybridDateModified v10.3a-fix6
    ✅ SINKRON dengan Article v8.8
-   ✅ SINKRON dengan Universal v7.36i-LITE
+   ✅ SINKRON dengan Universal v7.36j-LITE-PATCH
 
    🩹🩹🩹 v5.7f-LITE-PATCH CHANGELOG 🩹🩹🩹
    ✅ PATCH-L: Remove ALL optional chaining (?.)
@@ -31,6 +31,8 @@
    ✅ FIX-1 s/d FIX-5: PLD-driven, notes, offers, areaServed
    ✅ Anti-spoofing, @id sync, areaServed 12
    ✅ Variant spec, 4-layer price, insertFigureAfterH1
+   
+   🔥 FIX-36: IMAGE YEAR SYNC — Tahun di gambar HANYA muncul jika ada di tag <h1>
 */
 
 (function() {
@@ -383,68 +385,55 @@
     return hint;
   }
 
-// ═══════════════════════════════════════════════════════════
-// 🆕 v5.8 IMAGE BOOTSTRAP — INDEPENDENT + WAIT FOR PLD READY
-// Fix BUG#1: bootstrap jalan walau data-page-level belum siap
-// Fix BUG#3: pakai getPageLevelFromPLD() yang punya fallback detect()
-// ═══════════════════════════════════════════════════════════
-var _IMG_BOOT_DONE = false;
-var _IMG_ELIGIBLE = [
-  'pillar','sub-pillar-tipe-1','sub-pillar-tipe-2',
-  'money-master','money-page','money-child',
-  'variant','sub-variant'
-];
+  var _IMG_BOOT_DONE = false;
+  var _IMG_ELIGIBLE = [
+    'pillar','sub-pillar-tipe-1','sub-pillar-tipe-2',
+    'money-master','money-page','money-child',
+    'variant','sub-variant'
+  ];
 
-function runImageBootstrap() {
-  if (_IMG_BOOT_DONE) return;
-  if (typeof document === 'undefined' || !document.body) return;
+  function runImageBootstrap() {
+    if (_IMG_BOOT_DONE) return;
+    if (typeof document === 'undefined' || !document.body) return;
 
-  // Ambil level: body attr dulu, fallback detect() kalau PLD sudah ada
-  var pageLevel = document.body.getAttribute('data-page-level') || '';
-  if (!pageLevel && window.pageLevelDetectorv22 &&
-      typeof window.pageLevelDetectorv22.detect === 'function') {
-    try { pageLevel = window.pageLevelDetectorv22.detect() || ''; } catch (e) {}
+    var pageLevel = document.body.getAttribute('data-page-level') || '';
+    if (!pageLevel && window.pageLevelDetectorv22 &&
+        typeof window.pageLevelDetectorv22.detect === 'function') {
+      try { pageLevel = window.pageLevelDetectorv22.detect() || ''; } catch (e) {}
+    }
+
+    if (!pageLevel) return;
+
+    _IMG_BOOT_DONE = true;
+
+    var manualEligible = document.body.getAttribute('data-image-eligible');
+    var eligible = (manualEligible !== null)
+      ? (manualEligible === 'true')
+      : (_IMG_ELIGIBLE.indexOf(pageLevel) !== -1);
+
+    if (!eligible) {
+      log(`⏭️ [ImageBootstrap] SKIP level=${pageLevel} (tidak eligible)`, 'IMAGE');
+      return;
+    }
+
+    try {
+      fixImagesToFormat1();
+      log(`📸 [ImageBootstrap] OK level=${pageLevel}`, 'IMAGE');
+    } catch (e) {
+      log(`⚠️ [ImageBootstrap] gagal: ${e.message}`, 'ERROR');
+    }
   }
 
-  // PLD belum siap sama sekali → JANGAN tandai done, nanti di-retry
-  if (!pageLevel) return;
+  runImageBootstrap();
 
-  _IMG_BOOT_DONE = true; // sudah punya level final → jangan jalan 2x
-
-  // Hormati override manual kalau ada
-  var manualEligible = document.body.getAttribute('data-image-eligible');
-  var eligible = (manualEligible !== null)
-    ? (manualEligible === 'true')
-    : (_IMG_ELIGIBLE.indexOf(pageLevel) !== -1);
-
-  if (!eligible) {
-    log(`⏭️ [ImageBootstrap] SKIP level=${pageLevel} (tidak eligible)`, 'IMAGE');
-    return;
+  if (!_IMG_BOOT_DONE) {
+    try {
+      window.addEventListener('pageLevelDetectorv22Ready', runImageBootstrap, { once: true });
+    } catch (e) {}
+    var _imgPoll = setInterval(runImageBootstrap, 250);
+    setTimeout(function () { clearInterval(_imgPoll); }, 6000);
   }
 
-  try {
-    fixImagesToFormat1();
-    log(`📸 [ImageBootstrap] OK level=${pageLevel}`, 'IMAGE');
-  } catch (e) {
-    log(`⚠️ [ImageBootstrap] gagal: ${e.message}`, 'ERROR');
-  }
-}
-
-// (1) Coba segera — kalau PLD kebetulan sudah siap
-runImageBootstrap();
-
-// (2) Kalau belum → tunggu event ready + polling fallback (max 6 detik)
-if (!_IMG_BOOT_DONE) {
-  try {
-    window.addEventListener('pageLevelDetectorv22Ready', runImageBootstrap, { once: true });
-  } catch (e) {}
-  var _imgPoll = setInterval(runImageBootstrap, 250);
-  setTimeout(function () { clearInterval(_imgPoll); }, 6000);
-}
-
-// 🗑️ earlyExitCheck IIFE DIHAPUS — logika skip schema dipindah ke init()
-// (lihat PATCH 2). Ini menghilangkan race condition "pageLevel null → return"
-  // 🔥 PATCH-L: getCleanUrl() — remove ?.
   function getCleanUrl() {
     const _ogMetaEl = document.querySelector('meta[property="og:url"]');
     const ogUrl = _ogMetaEl && _ogMetaEl.content ? _ogMetaEl.content.trim() : null;
@@ -487,7 +476,6 @@ if (!_IMG_BOOT_DONE) {
     return best;
   }
 
-  // 🔥 PATCH-L: waitForBreadcrumbGenerated() — remove ?. on e?.detail
   function waitForBreadcrumbGenerated(timeout = CONFIG.BREADCRUMB_GENERATED_TIMEOUT) {
     const flagReady = document.body.getAttribute('data-breadcrumb-ready');
     if (flagReady === 'true') {
@@ -524,7 +512,6 @@ if (!_IMG_BOOT_DONE) {
           parentUrl: parentUrl || location.origin,
           source: 'breadcrumb-event',
           allParents: [],
-          // 🔥 PATCH-L: e?.detail → e && e.detail
           detail: e && e.detail ? e.detail : null
         });
       };
@@ -1122,11 +1109,14 @@ if (!_IMG_BOOT_DONE) {
     return cleanName;
   }
 
+  // 🔥 FIX-36: IMAGE YEAR SYNC — Tahun di gambar HANYA muncul jika ada di tag <h1>
   function createImageWithText(pageName, level, year) {
     if (CLOUDINARY_CONFIG.ENABLED && CLOUDINARY_CONFIG.CLOUD_NAME) {
       try {
-        const needYearFlag = needYear(level);
-        const displayText = needYearFlag ? `${pageName} ${year}` : pageName;
+        const h1El = document.querySelector('h1');
+        const h1Text = h1El ? h1El.innerText : '';
+        const yearMatch = h1Text.match(/\b(20[0-9]{2}|19[0-9]{2})\b/);
+        const displayText = yearMatch ? `${pageName} ${yearMatch[0]}` : pageName;
         const imageUrl = CLOUDINARY_CONFIG.buildUrl(level, displayText);
         if (/^https?:\/\//i.test(imageUrl)) return imageUrl;
       } catch(e) {}
@@ -1134,11 +1124,14 @@ if (!_IMG_BOOT_DONE) {
     return LOGO_IMAGE;
   }
 
+  // 🔥 FIX-36: IMAGE YEAR SYNC — Tahun di fallback HANYA muncul jika ada di tag <h1>
   function getFallbackImage(pageName, level, year) {
     if (CLOUDINARY_CONFIG.ENABLED && CLOUDINARY_CONFIG.CLOUD_NAME) {
       try {
-        const needYearFlag = needYear(level);
-        const displayText = needYearFlag ? `${pageName} ${year}` : pageName;
+        const h1El = document.querySelector('h1');
+        const h1Text = h1El ? h1El.innerText : '';
+        const yearMatch = h1Text.match(/\b(20[0-9]{2}|19[0-9]{2})\b/);
+        const displayText = yearMatch ? `${pageName} ${yearMatch[0]}` : pageName;
         return CLOUDINARY_CONFIG.buildFallbackUrl(level, displayText);
       } catch(e) {
         return LOGO_IMAGE;
@@ -1196,10 +1189,14 @@ if (!_IMG_BOOT_DONE) {
   function fixImagesToFormat1() {
     perf.start('fixImagesToFormat1');
     const pageLevel = getPageLevelFromPLD();
-    const currentYear = getCurrentYear();
-    const needYearFlag = needYear(pageLevel);
+    
+    // 🔥 FIX-36: Cek tahun langsung dari H1, bukan otomatis dari currentYear/needYear
+    const h1El = document.querySelector('h1');
+    const h1Text = h1El ? h1El.innerText : '';
+    const yearMatch = h1Text.match(/\b(20[0-9]{2}|19[0-9]{2})\b/);
+    const currentYear = yearMatch ? yearMatch[0] : getCurrentYear();
     const pageName = getCleanPageName(pageLevel);
-    const displayName = needYearFlag ? pageName + ' ' + currentYear : pageName;
+    const displayName = yearMatch ? pageName + ' ' + yearMatch[0] : pageName;
 
     function applyResponsiveStyles(figure, img) {
       figure.style.padding = '1em 0px';
@@ -1334,7 +1331,6 @@ if (!_IMG_BOOT_DONE) {
 
   function getAreaServed() { return CONFIG.AREA_SERVED; }
 
-  // 🔥 PATCH-L: detectProductName() — remove ?.
   function detectProductName() {
     const h1El = document.querySelector('h1');
     const h1 = h1El && h1El.innerText ? h1El.innerText.trim() : null;
@@ -1444,7 +1440,6 @@ if (!_IMG_BOOT_DONE) {
     });
   }
 
-  // 🔥 PATCH-L: waitForHybridDateFinal() — remove ?. (2 instances)
   function waitForHybridDateFinal(timeout = CONFIG.HYBRID_FINAL_TIMEOUT) {
     return new Promise((resolve) => {
       if (window.__HYBRID_DATE_FINAL_READY && window.AEDMetaDates && window.AEDMetaDates.dateModifiedFinal) {
@@ -1505,118 +1500,114 @@ if (!_IMG_BOOT_DONE) {
     });
   }
 
- function extractProductSpecs(container) {
-  if (!container) container = document.querySelector('.post-body, .entry-content, article, main') || document.body;
-  const props = [];
-  const seen = new Set();
+  function extractProductSpecs(container) {
+    if (!container) container = document.querySelector('.post-body, .entry-content, article, main') || document.body;
+    const props = [];
+    const seen = new Set();
 
-  const NOISE_NAMES = ['harga', 'biaya', 'tarif', 'price', 'cost', 'diskon', 'promo', 'stok', 'stock', 'ongkir', 'berat kirim'];
+    const NOISE_NAMES = ['harga', 'biaya', 'tarif', 'price', 'cost', 'diskon', 'promo', 'stok', 'stock', 'ongkir', 'berat kirim'];
 
-  function isAllowed(name) {
-    if (!name || name.length < 2 || name.length > 50) return false;
-    const lower = name.toLowerCase().trim();
-    if (NOISE_NAMES.some(n => lower.includes(n))) return false;
-    return true;
-  }
-
-  function addProp(name, value) {
-    if (!isAllowed(name)) return;
-    if (!value || value.length < 1 || value.length > 100) return;
-    const key = name.toLowerCase().trim();
-    if (seen.has(key)) return;
-    seen.add(key);
-    props.push({
-      "@type": "PropertyValue",
-      "name": name.trim(),
-      "value": String(value).trim().substring(0, 100)
-    });
-  }
-
-  // ═══ LAPIS 1: TABEL dengan header spesifikasi ═══
-  const tables = container.querySelectorAll('table');
-  for (const table of tables) {
-    const headers = Array.from(table.querySelectorAll('th')).map(h => 
-      (h.innerText || '').toLowerCase().trim()
-    );
-    let nameColIdx = -1, valueColIdx = -1;
-    for (let i = 0; i < headers.length; i++) {
-      const h = headers[i];
-      if (/^(spesifikasi|parameter|properti|atribut|nama|item|keterangan|spec|specification)/i.test(h)) nameColIdx = i;
-      if (/^(nilai|value|ukuran|detail|besaran)/i.test(h)) valueColIdx = i;
+    function isAllowed(name) {
+      if (!name || name.length < 2 || name.length > 50) return false;
+      const lower = name.toLowerCase().trim();
+      if (NOISE_NAMES.some(n => lower.includes(n))) return false;
+      return true;
     }
-    if (nameColIdx === -1 || valueColIdx === -1) continue;
-    const rows = table.querySelectorAll('tbody tr, tr');
-    for (const row of rows) {
-      const cells = row.querySelectorAll('td');
-      if (cells.length <= Math.max(nameColIdx, valueColIdx)) continue;
-      const name = (cells[nameColIdx].innerText || '').trim();
-      const value = (cells[valueColIdx].innerText || '').trim();
-      addProp(name, value);
-    }
-    if (props.length >= 10) break;
-  }
 
-  // ═══ LAPIS 2: DEFINITION LIST (dl > dt + dd) ═══
-  if (props.length < 10) {
-    const dls = container.querySelectorAll('dl');
-    for (const dl of dls) {
-      const dts = dl.querySelectorAll('dt');
-      const dds = dl.querySelectorAll('dd');
-      const len = Math.min(dts.length, dds.length);
-      for (let i = 0; i < len; i++) {
-        const name = (dts[i].innerText || '').trim().replace(/:$/, '');
-        const value = (dds[i].innerText || '').trim();
+    function addProp(name, value) {
+      if (!isAllowed(name)) return;
+      if (!value || value.length < 1 || value.length > 100) return;
+      const key = name.toLowerCase().trim();
+      if (seen.has(key)) return;
+      seen.add(key);
+      props.push({
+        "@type": "PropertyValue",
+        "name": name.trim(),
+        "value": String(value).trim().substring(0, 100)
+      });
+    }
+
+    const tables = container.querySelectorAll('table');
+    for (const table of tables) {
+      const headers = Array.from(table.querySelectorAll('th')).map(h => 
+        (h.innerText || '').toLowerCase().trim()
+      );
+      let nameColIdx = -1, valueColIdx = -1;
+      for (let i = 0; i < headers.length; i++) {
+        const h = headers[i];
+        if (/^(spesifikasi|parameter|properti|atribut|nama|item|keterangan|spec|specification)/i.test(h)) nameColIdx = i;
+        if (/^(nilai|value|ukuran|detail|besaran)/i.test(h)) valueColIdx = i;
+      }
+      if (nameColIdx === -1 || valueColIdx === -1) continue;
+      const rows = table.querySelectorAll('tbody tr, tr');
+      for (const row of rows) {
+        const cells = row.querySelectorAll('td');
+        if (cells.length <= Math.max(nameColIdx, valueColIdx)) continue;
+        const name = (cells[nameColIdx].innerText || '').trim();
+        const value = (cells[valueColIdx].innerText || '').trim();
         addProp(name, value);
       }
       if (props.length >= 10) break;
     }
-  }
 
-  // ═══ LAPIS 3: DATA-* ATTRIBUTES ═══
-  if (props.length < 5) {
-    const DATA_ATTRS = [
-      ['data-product-mutu', 'Mutu'],
-      ['data-product-size', 'Ukuran'],
-      ['data-product-dimension', 'Dimensi'],
-      ['data-product-material', 'Material'],
-      ['data-product-weight', 'Berat'],
-      ['data-product-color', 'Warna'],
-      ['data-product-thickness', 'Tebal'],
-      ['data-product-length', 'Panjang'],
-      ['data-product-width', 'Lebar'],
-      ['data-product-height', 'Tinggi'],
-      ['data-product-diameter', 'Diameter'],
-    ];
-    for (const [attr, label] of DATA_ATTRS) {
-      const el = container.querySelector(`[${attr}]`);
-      if (el) addProp(label, el.getAttribute(attr));
+    if (props.length < 10) {
+      const dls = container.querySelectorAll('dl');
+      for (const dl of dls) {
+        const dts = dl.querySelectorAll('dt');
+        const dds = dl.querySelectorAll('dd');
+        const len = Math.min(dts.length, dds.length);
+        for (let i = 0; i < len; i++) {
+          const name = (dts[i].innerText || '').trim().replace(/:$/, '');
+          const value = (dds[i].innerText || '').trim();
+          addProp(name, value);
+        }
+        if (props.length >= 10) break;
+      }
     }
-  }
 
-  // ═══ LAPIS 4: CONTEXTUAL REGEX — keyword HARUS di depan angka ═══
-  if (props.length < 5) {
-    const text = (container.innerText || '').replace(/\s+/g, ' ');
-    const CONTEXTUAL_PATTERNS = [
-      { name: 'Mutu',     pattern: /\b(?:mutu|kualitas|grade|kelas)\s*[:\-]?\s*(K[\-\s]?\d{2,4}|FC['\s]?\d+(?:[.,]\d+)?)\b/gi },
-      { name: 'Dimensi',  pattern: /\b(?:dimensi|ukuran)\s*[:\-]?\s*(\d{1,4}\s*[x×]\s*\d{1,4}(?:\s*[x×]\s*\d{1,4})?\s*(?:cm|mm|m|meter)?)/gi },
-      { name: 'Diameter', pattern: /\bdiameter\s*[:\-]?\s*(\d+(?:[.,]\d+)?\s*(?:cm|mm|inch|inchi))/gi },
-      { name: 'Tebal',    pattern: /\b(?:tebal|ketebalan)\s*[:\-]?\s*(\d+(?:[.,]\d+)?\s*(?:cm|mm|inch))/gi },
-      { name: 'Panjang',  pattern: /\bpanjang\s*[:\-]?\s*(\d+(?:[.,]\d+)?\s*(?:cm|mm|m|meter|inch))/gi },
-      { name: 'Lebar',    pattern: /\blebar\s*[:\-]?\s*(\d+(?:[.,]\d+)?\s*(?:cm|mm|m|meter|inch))/gi },
-      { name: 'Tinggi',   pattern: /\btinggi\s*[:\-]?\s*(\d+(?:[.,]\d+)?\s*(?:cm|mm|m|meter|inch))/gi },
-      { name: 'Berat',    pattern: /\b(?:berat|bobot)\s*[:\-]?\s*(\d+(?:[.,]\d+)?\s*(?:kg|ton|gr|gram))/gi },
-            { name: 'Material', pattern: /\b(?:material|bahan)\s*[:\-]?\s*([a-z]+(?:\s+[a-z]+){0,2})(?=[,.;:\n]|$)/gi },
-      { name: 'Standar',  pattern: /\b(SNI\s*\d{4}(?::\d{4})?)\b/gi },
-    ];
-    for (const p of CONTEXTUAL_PATTERNS) {
-      p.pattern.lastIndex = 0;
-      const m = p.pattern.exec(text);
-      if (m && m[1]) addProp(p.name, m[1]);
+    if (props.length < 5) {
+      const DATA_ATTRS = [
+        ['data-product-mutu', 'Mutu'],
+        ['data-product-size', 'Ukuran'],
+        ['data-product-dimension', 'Dimensi'],
+        ['data-product-material', 'Material'],
+        ['data-product-weight', 'Berat'],
+        ['data-product-color', 'Warna'],
+        ['data-product-thickness', 'Tebal'],
+        ['data-product-length', 'Panjang'],
+        ['data-product-width', 'Lebar'],
+        ['data-product-height', 'Tinggi'],
+        ['data-product-diameter', 'Diameter'],
+      ];
+      for (const [attr, label] of DATA_ATTRS) {
+        const el = container.querySelector(`[${attr}]`);
+        if (el) addProp(label, el.getAttribute(attr));
+      }
     }
-  }
 
-  return props.length > 0 ? props : null;
-}
+    if (props.length < 5) {
+      const text = (container.innerText || '').replace(/\s+/g, ' ');
+      const CONTEXTUAL_PATTERNS = [
+        { name: 'Mutu',     pattern: /\b(?:mutu|kualitas|grade|kelas)\s*[:\-]?\s*(K[\-\s]?\d{2,4}|FC['\s]?\d+(?:[.,]\d+)?)\b/gi },
+        { name: 'Dimensi',  pattern: /\b(?:dimensi|ukuran)\s*[:\-]?\s*(\d{1,4}\s*[x×]\s*\d{1,4}(?:\s*[x×]\s*\d{1,4})?\s*(?:cm|mm|m|meter)?)/gi },
+        { name: 'Diameter', pattern: /\bdiameter\s*[:\-]?\s*(\d+(?:[.,]\d+)?\s*(?:cm|mm|inch|inchi))/gi },
+        { name: 'Tebal',    pattern: /\b(?:tebal|ketebalan)\s*[:\-]?\s*(\d+(?:[.,]\d+)?\s*(?:cm|mm|inch))/gi },
+        { name: 'Panjang',  pattern: /\bpanjang\s*[:\-]?\s*(\d+(?:[.,]\d+)?\s*(?:cm|mm|m|meter|inch))/gi },
+        { name: 'Lebar',    pattern: /\blebar\s*[:\-]?\s*(\d+(?:[.,]\d+)?\s*(?:cm|mm|m|meter|inch))/gi },
+        { name: 'Tinggi',   pattern: /\btinggi\s*[:\-]?\s*(\d+(?:[.,]\d+)?\s*(?:cm|mm|m|meter|inch))/gi },
+        { name: 'Berat',    pattern: /\b(?:berat|bobot)\s*[:\-]?\s*(\d+(?:[.,]\d+)?\s*(?:kg|ton|gr|gram))/gi },
+        { name: 'Material', pattern: /\b(?:material|bahan)\s*[:\-]?\s*([a-z]+(?:\s+[a-z]+){0,2})(?=[,.;:\n]|$)/gi },
+        { name: 'Standar',  pattern: /\b(SNI\s*\d{4}(?::\d{4})?)\b/gi },
+      ];
+      for (const p of CONTEXTUAL_PATTERNS) {
+        p.pattern.lastIndex = 0;
+        const m = p.pattern.exec(text);
+        if (m && m[1]) addProp(p.name, m[1]);
+      }
+    }
+
+    return props.length > 0 ? props : null;
+  }
    
   async function init() {
     perf.start('init');
@@ -1645,9 +1636,6 @@ if (!_IMG_BOOT_DONE) {
 
       const finalAed = window.AEDMetaDates || aed;
       
-      // ═══════════════════════════════════════════════════════════════
-      // 🩹 SAFE-MODE PATCH: Fallback ke meta tag Blogger (jangan `null`)
-      // ═══════════════════════════════════════════════════════════════
       function _aedReadMetaDate(prop) {
         var el = document.querySelector('meta[itemprop="' + prop + '"]');
         var v = el ? el.getAttribute('content') : null;
@@ -1661,7 +1649,7 @@ if (!_IMG_BOOT_DONE) {
         log('❌ SAFE-MODE: dateModified tidak tersedia (meta tag Blogger tidak ter-render)', "ERROR");
         log('   → Schema generation dibatalkan untuk mencegah inconsistency', "ERROR");
         perf.end('init');
-        return;   // Skip entire schema
+        return;
       }
       
       if (_dpFallback && _dmFinal < _dpFallback) {
@@ -1680,7 +1668,6 @@ if (!_IMG_BOOT_DONE) {
       const pageLevel = getPageLevelFromPLD();
       const entityType = getEntityTypeFromPLD();
       const contentFocus = detectContentFocus();
-      //const kategori = getKategori();
 
       log(`🔷 PLD Version: ${pldVer.label}`, "VERSION");
       log(`📌 Page Level: ${pageLevel}`, "PLD");
@@ -1696,7 +1683,6 @@ if (!_IMG_BOOT_DONE) {
       const hint = getPLDSchemaHint();
       const wantOffers = /(^|,)with-offers($|,)/.test(hint.note) && !/without-offers/.test(hint.note);
       const wantAreaServed = /with-areaServed/.test(hint.note);
-      //const isProductVariant = /without-offers/.test(hint.note);
 
       const wantTechArticle = (hint.secondary === 'TechArticle') &&
                               (hint.primary === 'Product' || hint.secondary === 'Product');
@@ -1743,7 +1729,6 @@ if (!_IMG_BOOT_DONE) {
       const currentUrl = getCleanUrl();
       const productName = detectProductName();
 
-      // 🔥 PATCH-L: desc block — remove ?. (5 instances)
       const _descMetaEl = document.querySelector('meta[name="description"]');
       const _descP = document.querySelector("article p, main p, section p");
       const _descFromMeta = _descMetaEl && _descMetaEl.content ? _descMetaEl.content.trim() : null;
@@ -1808,7 +1793,6 @@ if (!_IMG_BOOT_DONE) {
         category: productCategory
       };
       
-      // SKU universal dari URL slug (untuk Merchant Listings)
       const skuFromUrl = window.location.pathname
         .replace(/\.html$/, '')
         .replace(/\/$/, '')
@@ -1819,10 +1803,8 @@ if (!_IMG_BOOT_DONE) {
         product.sku = skuFromUrl.toUpperCase().replace(/-/g, '');
       }
       
-      // ✅ Material selalu ada (patch #P1)
       product.material = detectProductMaterial();
       
-      // ✅ AdditionalProperty — multi-source extraction (patch #P3 improved)
       const extractedSpecs = extractProductSpecs(
         document.querySelector('.post-body, .entry-content, article, main') || document.body
       );
@@ -1852,13 +1834,10 @@ if (!_IMG_BOOT_DONE) {
         };
       }
 
-   //  product.material = detectProductMaterial();   // ← SELALU
-
       if (pageLevel === 'variant' || pageLevel === 'sub-variant') {
         product.productType = pageLevel === 'variant' ? "Variant" : "Sub-Variant";
         product.manufacturer = { "@type": "Organization", name: "Beton Jaya Readymix" };
         
-        // isVariantOf — hubungkan variant ke parent product
         const parentProductName = parentData.parentName || '';
         const parentProductUrl = parentData.parentUrl || '';
         if (parentProductName && parentProductUrl && 
@@ -1882,7 +1861,7 @@ if (!_IMG_BOOT_DONE) {
           };
         }
 
-      const variantSpec = extractVariantSpec();
+        const variantSpec = extractVariantSpec();
         if (variantSpec) product.variant = variantSpec;
       }
 
@@ -2003,6 +1982,7 @@ if (!_IMG_BOOT_DONE) {
 
   console.log(`✅ [AutoSchema Hybrid v5.7f-LITE-PATCH] Ready — HYBRID DATE SYNC + NO ?. (mode: ${CONFIG.DEBUG ? 'VERBOSE' : 'SILENT'})`);
   console.log(`🩹 PATCH-L: Remove ALL optional chaining — Chrome 49+ compatible`);
+  console.log(`🔥 FIX-36: IMAGE YEAR SYNC — Tahun di gambar HANYA muncul jika ada di tag <h1>`);
   console.log(`🩹 FIX-19: URL image bersih dari %0A (Validasi GSC Merchant)`);
   console.log(`🩹 FIX-16: HYBRID_FINAL_TIMEOUT 500 → 1500 ms`);
   console.log(`🩹 FIX-17: safeStringify() — proteksi </script>, U+2028, U+2029`);
