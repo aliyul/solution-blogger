@@ -333,8 +333,20 @@ var LEVEL_OVERRIDES = {
 "jasa-pondasi-cakar-ayam": "money-page",
 "jasa-sheet-pile": "money-page",
 
+// Variants di bawah Sheet Pile
+"jasa-pemasangan-sheet-pile-baja": "variant",
+"jasa-pemasangan-sheet-pile-beton": "variant",
+"jasa-pemasangan-sheet-pile-vinyl": "variant",
+"jasa-turap-sheet-pile-basement": "variant",
+"jasa-cofferdam-sheet-pile": "variant",
+"jasa-pencabutan-sheet-pile": "variant",     // ✅ Variant yang sangat spesifik
+"harga-jasa-pemasangan-sheet-pile": "variant",
+       
 // Variants (Jenis Dangkal & Spesifikasi)
 "jasa-pondasi-cakar-ayam-per-meter": "variant",
+"jasa-pondasi-cakar-ayam-murah": "variant",
+"jasa-pondasi-cakar-ayam-rumah-tinggal": "variant",
+       
 "jasa-pondasi-tapak": "variant",
 "jasa-pondasi-sumuran": "variant",
 "jasa-pondasi-tapak-per-meter": "variant",
