@@ -7,20 +7,15 @@
 
    🩹🩹🩹 v7.36j-LITE-PATCH CHANGELOG 🩹🩹🩹
    ✅ PATCH-L: Remove ALL optional chaining (?.)
-              - Compatible Chrome 49+ (const/let/arrow/async-await OK)
-              - Fix for Chrome 55-79 (where ?. causes SyntaxError)
-              - Behavior IDENTICAL on Chrome 80+ (no regression)
-              - 15 operator ?. removed: (x?.y) → (x && x.y)
-
-   ✅ PRESERVED dari v7.36j-LITE:
    ✅ FIX-35: Perbaikan URL Image Cloudinary (GSC Merchant Listings)
-   ✅ FIX-28: RE-READ AEDMetaDates (belt-and-suspenders untuk FIX-26)
+   ✅ FIX-28: RE-READ AEDMetaDates
    ✅ FIX-29: ENTITY GUARD include `desain`
    ✅ FIX-30: wantProduct entity-restricted
    ✅ FIX-31: HYBRID_FINAL_TIMEOUT 500 → 1500 ms
    ✅ FIX-32: PLD getter fallback v20/v19/legacy
    ✅ FIX-33: safeStringify() — proteksi </script>, U+2028, U+2029
    ✅ FIX-34: WebPage node tambah datePublished
+   ✅ FIX-36: IMAGE YEAR SYNC — Tahun di gambar HANYA muncul jika ada tahun di tag <h1>
 */
 
 (function() {
@@ -471,7 +466,6 @@
           if (lastHref === currentUrlClean) isFinal = true;
         }
         if (!isFinal) {
-          // 🔥 PATCH-L: remove ?. on querySelector('h1')?.innerText
           const _h1El = document.querySelector('h1');
           const h1Text = (_h1El && _h1El.innerText ? _h1El.innerText : '').toLowerCase().trim();
           const parts = fullText.split(/[›»>]/).map(p => p.trim()).filter(Boolean);
@@ -777,7 +771,6 @@
     });
   }
 
-  // 🔥 PATCH-L: waitForHybridDateFinal() — remove ?. (2 instances)
   function waitForHybridDateFinal(timeout = CONFIG.HYBRID_FINAL_TIMEOUT) {
     return new Promise((resolve) => {
       if (window.__HYBRID_DATE_FINAL_READY && window.AEDMetaDates && window.AEDMetaDates.dateModifiedFinal) {
@@ -841,7 +834,6 @@
 
   function getCurrentYear() { return new Date().getFullYear(); }
 
-  // 🔥 PATCH-L: getCleanPageName() — remove ?. (2 instances)
   function getCleanPageName(level) {
     perf.start('getCleanPageName');
     let cleanName = '';
@@ -867,11 +859,14 @@
     return cleanName;
   }
 
+  // 🔥 FIX-36: IMAGE YEAR SYNC — Tahun di gambar HANYA muncul jika ada tahun di tag <h1>
   function createImageWithText(pageName, level, year) {
     if (CLOUDINARY_CONFIG.ENABLED && CLOUDINARY_CONFIG.CLOUD_NAME) {
       try {
-        const needYearFlag = needYear(level);
-        const displayText = needYearFlag ? `${pageName} ${year}` : pageName;
+        const h1El = document.querySelector('h1');
+        const h1Text = h1El ? h1El.innerText : '';
+        const yearMatch = h1Text.match(/\b(20[0-9]{2}|19[0-9]{2})\b/);
+        const displayText = yearMatch ? `${pageName} ${yearMatch[0]}` : pageName;
         const imageUrl = CLOUDINARY_CONFIG.buildUrl(level, displayText);
         if (/^https?:\/\//i.test(imageUrl)) return imageUrl;
       } catch(e) {
@@ -881,11 +876,14 @@
     return IMAGE_CONFIG.LOGO_IMAGE;
   }
 
+  // 🔥 FIX-36: IMAGE YEAR SYNC — Tahun di fallback HANYA muncul jika ada tahun di tag <h1>
   function getFallbackImage(pageName, level, year) {
     if (CLOUDINARY_CONFIG.ENABLED && CLOUDINARY_CONFIG.CLOUD_NAME) {
       try {
-        const needYearFlag = needYear(level);
-        const displayText = needYearFlag ? `${pageName} ${year}` : pageName;
+        const h1El = document.querySelector('h1');
+        const h1Text = h1El ? h1El.innerText : '';
+        const yearMatch = h1Text.match(/\b(20[0-9]{2}|19[0-9]{2})\b/);
+        const displayText = yearMatch ? `${pageName} ${yearMatch[0]}` : pageName;
         return CLOUDINARY_CONFIG.buildFallbackUrl(level, displayText);
       } catch(e) {
         return IMAGE_CONFIG.LOGO_IMAGE;
@@ -896,10 +894,14 @@
 
   function fixImagesToFormat1(pageLevel) {
     perf.start('fixImagesToFormat1');
-    const currentYear = getCurrentYear();
-    const needYearFlag = needYear(pageLevel);
+    
+    // 🔥 FIX-36: Cek tahun langsung dari H1, bukan otomatis dari currentYear
+    const h1El = document.querySelector('h1');
+    const h1Text = h1El ? h1El.innerText : '';
+    const yearMatch = h1Text.match(/\b(20[0-9]{2}|19[0-9]{2})\b/);
+    const currentYear = yearMatch ? yearMatch[0] : getCurrentYear();
     const pageName = getCleanPageName(pageLevel);
-    const displayName = needYearFlag ? pageName + ' ' + currentYear : pageName;
+    const displayName = yearMatch ? pageName + ' ' + yearMatch[0] : pageName;
 
     function getImageInsertionPoint() {
       let article = domCache ? domCache.get('article') : document.querySelector('article');
@@ -1517,11 +1519,6 @@
 
         const finalAed = window.AEDMetaDates || aed;
 
-        // ═══════════════════════════════════════════════════════════════
-        // 🩹 SAFE-MODE PATCH: Fallback ke meta tag Blogger (raw HTML)
-        //    JANGAN pakai `now` / `undefined` — konsistensi dengan Wave 1.
-        //    Schema dateModified HARUS = meta[itemprop=dateModified] Blogger.
-        // ═══════════════════════════════════════════════════════════════
         function _aedReadMetaDate(prop) {
           var el = document.querySelector('meta[itemprop="' + prop + '"]');
           var v = el ? el.getAttribute('content') : null;
@@ -1606,7 +1603,6 @@
           } catch(e) { log(`Error images: ${e.message}`, "ERROR"); }
         }
 
-        // 🔥 PATCH-L: remove ?. in ogUrl/canonical/h1Text/description (10 instances)
         const _ogMetaEl = document.querySelector('meta[property="og:url"]');
         const ogUrl = _ogMetaEl && _ogMetaEl.content ? _ogMetaEl.content.trim() : null;
 
@@ -1629,9 +1625,6 @@
         const knowsAbout = getDynamicKnowsAbout(CONFIG.KNOWS_ABOUT, pageLevel, entityType);
         log(`🎓 Dynamic knowsAbout: ${knowsAbout.length} item (dari total ${CONFIG.KNOWS_ABOUT.length})`, "KNOWS");
 
-        // 🩹 SAFE-MODE PATCH: gunakan _dpFinal (jangan undefined)
-        //    dateModified sudah terset di atas (dari effectiveDateModified)
-        //    datePublished dijamin ada (guard sudah return kalau null)
         const dateModified = effectiveDateModified;
         const priceValidUntil = (finalAed && finalAed.nextUpdate) ? finalAed.nextUpdate : undefined;
         const datePublished = _dpFinal;
@@ -1852,6 +1845,7 @@
   console.log("✅ Auto Schema v7.36j-LITE-PATCH — JASA/SEWA/DESAIN (HYBRID DATE SYNC)");
   console.log("═══════════════════════════════════════════════════════════");
   console.log("🩹 PATCH-L: Remove ALL optional chaining — Chrome 49+ compatible");
+  console.log("🩹 FIX-36: IMAGE YEAR SYNC — Tahun di gambar HANYA muncul jika ada tahun di tag <h1>");
   console.log("🩹 FIX-35: URL image bersih dari %0A (Validasi GSC Merchant)");
   console.log("🩹 FIX-28: Re-read AEDMetaDates — TechArticle dateModified == meta tag");
   console.log("🩹 FIX-29: Entity guard include desain — halaman desain dapat schema");
