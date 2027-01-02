@@ -32,13 +32,15 @@
  * ✅ FIX-G2: Create-if-not-exists #auto-schema
  * ✅ FIX-G3: URL cleaning
  * ✅ FIX-G4: LEVEL_COLORS
+ * 
+ * 🔥 FIX-36: IMAGE YEAR SYNC — Tahun di gambar HANYA muncul jika ada di tag <h1>
  *
  * 🔥 SINKRON dengan:
  * - PLD v23.9.10 / v23.9.11+ (tertiary support)
  * - AED v17.5.6
  * - HybridDateModified v10.3a-fix6
  * - Hybrid v5.7e-LITE
- * - Universal v7.36i-LITE
+ * - Universal v7.36j-LITE-PATCH
  */
 
 (function() {
@@ -66,7 +68,7 @@
 
     SITE_NAME: "Beton Jaya Readymix",
     SITE_URL: "https://www.betonjayareadymix.com",
-    CURRENT_YEAR: new Date().getFullYear(),
+    // 🔥 FIX-36: CURRENT_YEAR dihapus karena tidak dipakai, mencegah kebingungan logika tahun otomatis
 
     LOCALBUSINESS_ID: "https://www.betonjayareadymix.com#localbusiness",
     WEBPAGE_ID_SUFFIX: "#webpage",
@@ -236,7 +238,6 @@
           parentUrl: parentUrl || location.origin,
           source: 'breadcrumb-event',
           allParents: [],
-          // 🔥 PATCH-L: e?.detail → e && e.detail
           detail: e && e.detail ? e.detail : null
         });
       };
@@ -322,10 +323,6 @@
     });
   }
 
-  // ═══════════════════════════════════════════════════════════
-  // FIX-F / FIX-F2: WAIT FOR HYBRID dateModifiedFinal
-  // 🔥 PATCH-L: remove ?. (2 instances)
-  // ═══════════════════════════════════════════════════════════
   function waitForHybridDateFinal(timeout = CONFIG.HYBRID_FINAL_TIMEOUT) {
     return new Promise((resolve) => {
       if (window.__HYBRID_DATE_FINAL_READY && window.AEDMetaDates && window.AEDMetaDates.dateModifiedFinal) {
@@ -427,34 +424,31 @@
     return hint;
   }
 
-function shouldSkipBaseLayer() {
-  const hint = getPLDSchemaHint();
+  function shouldSkipBaseLayer() {
+    const hint = getPLDSchemaHint();
 
-  // 🩹 FIX-EVERGREEN-ARTICLE: pillar/sub-pillar jasa/sewa/desain
-  if (/evergreen-article/.test(hint.note)) {
-    log(`🛡️ Base layer SKIP — evergreen-article (base di-handle Universal)`, "GABUNG");
+    if (/evergreen-article/.test(hint.note)) {
+      log(`🛡️ Base layer SKIP — evergreen-article (base di-handle Universal)`, "GABUNG");
+      return true;
+    }
+
+    if (/evergreen-service/.test(hint.note) || /design-service/.test(hint.note)) {
+      log(`🛡️ Base layer SKIP — legacy evergreen note (${hint.note})`, "GABUNG");
+      return true;
+    }
+
+    if (hint.primary !== 'Service' && hint.primary !== 'Product') {
+      return false;
+    }
+
+    const bodyFocus = (document.body.getAttribute('data-content-focus') || '').toUpperCase();
+    const tertiaryArticle = (hint.tertiary === 'Article');
+    const isGabungFocus = (bodyFocus === 'GABUNG');
+
+    log(`🛡️ Base layer SKIP — primary=${hint.primary} | tertiary=${hint.tertiary || '-'} | focus=${bodyFocus} | GABUNG=${isGabungFocus || tertiaryArticle}`, "GABUNG");
     return true;
   }
-
-  // 🩹 Backward-compat: note lama (untuk rollout-safe)
-  if (/evergreen-service/.test(hint.note) || /design-service/.test(hint.note)) {
-    log(`🛡️ Base layer SKIP — legacy evergreen note (${hint.note})`, "GABUNG");
-    return true;
-  }
-
-  if (hint.primary !== 'Service' && hint.primary !== 'Product') {
-    return false;
-  }
-
-  const bodyFocus = (document.body.getAttribute('data-content-focus') || '').toUpperCase();
-  const tertiaryArticle = (hint.tertiary === 'Article');
-  const isGabungFocus = (bodyFocus === 'GABUNG');
-
-  log(`🛡️ Base layer SKIP — primary=${hint.primary} | tertiary=${hint.tertiary || '-'} | focus=${bodyFocus} | GABUNG=${isGabungFocus || tertiaryArticle}`, "GABUNG");
-  return true;
-}
   
-  // 🔥 PATCH-L: remove ?. in contentLength
   function shouldSkipPage() {
     const currentPath = window.location.pathname;
 
@@ -472,7 +466,6 @@ function shouldSkipBaseLayer() {
 
     const hasMainContent = document.querySelector('.post-body.entry-content, .post-body, article, main, section');
     const hasH1 = document.querySelector('h1');
-    // 🔥 PATCH-L: document.body.innerText?.trim()?.length || 0 → (document.body.innerText || '').trim().length
     const contentLength = (document.body.innerText || '').trim().length;
     const isContentPage = hasMainContent && hasH1 && contentLength > CONFIG.SKIP_WORD_COUNT;
 
@@ -707,11 +700,11 @@ function shouldSkipBaseLayer() {
     return null;
   }
 
-   function waitForRealImage(timeout = 1500) {
+  function waitForRealImage(timeout = 1500) {
     return new Promise((resolve) => {
       const startTime = Date.now();
       const interval = setInterval(() => {
-        __articleImageCache = undefined; // Paksa cek ulang DOM
+        __articleImageCache = undefined;
         const img = findBestArticleImage();
         if (img) {
           clearInterval(interval);
@@ -720,12 +713,13 @@ function shouldSkipBaseLayer() {
         }
         if (Date.now() - startTime > timeout) {
           clearInterval(interval);
-          resolve(null); // Waktu habis, biarkan pakai Cloudinary
+          resolve(null);
           return;
         }
       }, 100);
     });
   }
+
   const CLOUDINARY_ARTICLE_CONFIG = {
     CLOUD_NAME: 'vagzz5sa',
     VERSION: 'v1789109159',
@@ -752,13 +746,16 @@ function shouldSkipBaseLayer() {
     }
   };
 
+  // 🔥 FIX-36: IMAGE YEAR SYNC — Fungsi ini murni menggunakan `title` yang diteruskan.
+  // Karena `title` berasal dari `h1Title`, tahun di gambar akan 100% mengikuti apa yang ada di <h1>.
+  // Tidak ada logika `+ currentYear` atau `getFullYear()` di sini.
   function buildCloudinaryArticleImage(title, pageLevel) {
     try {
       const cfg = CLOUDINARY_ARTICLE_CONFIG;
       const fileName = cfg.LEVEL_FILES[pageLevel] || 'sp1';
       const textColor = cfg.LEVEL_COLORS[pageLevel] || 'FFD700';
       const cleanTitle = String(title || 'Artikel')
-        .substring(0, 40)
+        .substring(0, 45) // Sedikit diperpanjang agar muat jika H1 mengandung tahun
         .replace(/[^\w\s-]/g, '')
         .trim();
       const encodedText = encodeURIComponent(cleanTitle);
@@ -998,6 +995,7 @@ function shouldSkipBaseLayer() {
     let imageSource = 'none';
 
     if (!articleImage) {
+      // 🔥 FIX-36: data.h1Title dijamin murni dari tag <h1>, tanpa manipulasi tahun otomatis
       const titleForImage = data.h1Title || data.title || 'Artikel';
       const cloudUrl = buildCloudinaryArticleImage(titleForImage, pageLevel);
 
@@ -1127,10 +1125,8 @@ function shouldSkipBaseLayer() {
     "dateModified": dates.dateModified
   };
 }
-  // ═══════════════════════════════════════════════════════════════
-  // FIX-G3 + FIX-H4 + PATCH-L: URL cleaning + urutan ogUrl → canonical
-  // 🔥 PATCH-L: remove ?. in extractPageData (7 operators)
-  // ═══════════════════════════════════════════════════════════════
+
+  // 🔥 FIX-36: IMAGE YEAR SYNC — Mengambil murni dari H1 tanpa manipulasi
   function extractPageData() {
     const _ogMetaEl = document.querySelector('meta[property="og:url"]');
     const ogUrl = _ogMetaEl && _ogMetaEl.content ? _ogMetaEl.content.trim() : null;
@@ -1140,10 +1136,11 @@ function shouldSkipBaseLayer() {
     const url = rawUrl.replace(/[?&]m=1/, '').replace(/\/$/, '');
 
     const h1El = document.querySelector('h1');
+    // Mengambil teks H1 apa adanya. Jika ada tahun di H1, akan terbawa. Jika tidak, tidak akan ada tahun.
     const h1Title = (h1El && (h1El.innerText || h1El.textContent) || '').trim();
     const title = h1Title || document.title || "";
 
-        const _descMetaEl = document.querySelector("meta[name='description']");
+    const _descMetaEl = document.querySelector("meta[name='description']");
     const _descContent = _descMetaEl && _descMetaEl.content ? _descMetaEl.content.trim() : "";
     const descMeta = _descContent || (h1Title ? h1Title.substring(0, 155) : "Beton Jaya Readymix — penyedia layanan beton dan konstruksi.");
 
@@ -1215,20 +1212,7 @@ function shouldSkipBaseLayer() {
       log(`⏰ Hybrid offset timeout — pakai AED dateModified`, "HYBRID");
     }
 
-    // ═══════════════════════════════════════════════════════════════
-    // 🩹 SAFE-MODE PATCH: Baca datePublished/dateModified dari
-    //    meta tag Blogger (raw HTML) — JANGAN pakai `now`.
-    //
-    //    Rationale: SAFE mode → AED tidak bump. Fallback harus dari
-    //    sumber yang sama dengan yang dilihat Googlebot Wave 1
-    //    (Blogger raw HTML). `new Date().toISOString()` = inconsistency.
-    //
-    //    🩹 FIX: `finalAed` sebelumnya UNDEFINED di Article v8.8
-    //    (variabel yang ada hanya `aedData`). Deklarasikan dari
-    //    `window.AEDMetaDates || aedData` — kalau tidak, ReferenceError
-    //    di baris `_dpFinal` → seluruh init() crash → schema kosong.
-    // ═══════════════════════════════════════════════════════════════
-    const finalAed = window.AEDMetaDates || aedData;   // 🩹 FIX: deklarasikan!
+    const finalAed = window.AEDMetaDates || aedData;
 
     function _aedReadMetaDate(prop) {
       var el = document.querySelector('meta[itemprop="' + prop + '"]');
@@ -1243,7 +1227,7 @@ function shouldSkipBaseLayer() {
     if (!_dpFinal || !_dmFinal) {
       log('❌ SAFE-MODE: datePublished/dateModified tidak tersedia (meta tag Blogger tidak ter-render)', "ERROR");
       log('   → Schema generation dibatalkan untuk mencegah inconsistency', "ERROR");
-      return;   // Skip entire schema — lebih baik tidak ada schema daripada schema invalid
+      return;
     }
     if (_dmFinal < _dpFinal) {
       log(`⚠️ SAFE-MODE: dateModified < datePublished — koreksi ke datePublished`, "WARN");
@@ -1272,7 +1256,6 @@ function shouldSkipBaseLayer() {
     const shouldGenerate = shouldGenerateArticleSchema(pageLevel, entityType, contentFocus);
     log(`🚦 Article decision: ${shouldGenerate ? 'GENERATE' : 'SKIP'}`, "GATE");
 
-    // 🩹 FIX-RACE-IMAGE: Tunggu script Universal/Hybrid menyisipkan gambar
     if (shouldGenerate) {
       await waitForRealImage(1500); 
     }
@@ -1362,7 +1345,6 @@ function shouldSkipBaseLayer() {
       log(`   mainEntityOfPage: ${pageData.url}${CONFIG.WEBPAGE_ID_SUFFIX} 🔗`, "SYNC");
       log(`   isPartOf: ${parentData.parentName} ✅`, "SCHEMA");
       log(`   Image source: ${debugInfo.imageSource || 'unknown'}`, "IMG");
-      // 🔥 PATCH-L: pageData.h1Title?.substring → ternary
       log(`   Title (H1): "${pageData.h1Title ? pageData.h1Title.substring(0, 50) : '(empty)'}"`, "URL");
       log(`   datePublished: ${dates.datePublished}`, "HYBRID");
       log(`   dateModified: ${dates.dateModified}`, "HYBRID");
@@ -1393,6 +1375,7 @@ function shouldSkipBaseLayer() {
 
   console.log(`✅ [AutoSchema v8.8-PATCH] Ready — PLD-DRIVEN + FAQ + GABUNG + BASE LAYER SYNC`);
   console.log(`🩹 PATCH-L: Remove ALL optional chaining (?.) — 13 operators removed — Chrome 55+ compatible`);
+  console.log(`🔥 FIX-36: IMAGE YEAR SYNC — Tahun di gambar HANYA muncul jika ada di tag <h1>`);
   console.log(`🩹 FIX-H10: Anti-duplikat base layer GABUNG — SKIP LocalBusiness+WebPage saat GABUNG`);
   console.log(`✅ PRESERVED: FIX-H5, FIX-H6, FIX-H7, FIX-H8, FIX-H9`);
   console.log(`✅ PRESERVED: FIX-F2, FIX-H1, FIX-H2, FIX-H3, FIX-H4`);
